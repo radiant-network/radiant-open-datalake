@@ -2,24 +2,35 @@ package org.radiant.opendatalake.normalized
 
 import bio.ferlab.datalake.commons.config.DatasetConf
 import bio.ferlab.datalake.testutils.TestETLContext
-import org.apache.spark.sql.Row
+import org.apache.spark.sql.functions.col
+import org.apache.spark.sql.{DataFrame, Row}
 import org.radiant.opendatalake.normalized.gnomad.GnomadJoint_v1
-import org.radiant.opendatalake.testutils.SparkSpec
+import org.radiant.opendatalake.testutils.{CleanUpBeforeAll, CreateDatabasesBeforeAll, SparkSpec}
 
 /*
   Use sample vcf file constructed consisting in the header + rows from original chr22 file
  */
-class GnomadJointV1Spec extends SparkSpec {
+class GnomadJointV1Spec extends SparkSpec with CreateDatabasesBeforeAll with CleanUpBeforeAll {
 
   private val source: DatasetConf = conf.getDataset("raw_gnomad_joint")
 
   private def job =
     GnomadJoint_v1(TestETLContext(), version = "test", rawStorage = "", tablePrefix = "gnomad_joint")
 
+  private val destination: DatasetConf = job.mainDestination
+
   assert(
-    job.mainDestination.table.map(_.name).contains("gnomad_joint_v1"),
-    s"MAJOR 1 must publish to gnomad_joint_v1, not ${job.mainDestination.table}"
+    destination.table.map(_.name).contains("gnomad_joint_v1"),
+    s"MAJOR 1 must publish to gnomad_joint_v1, not ${destination.table}"
   )
+
+  override val dbToCreate: List[String] = List(destination.table.map(_.database).get)
+  override val dsToClean: List[DatasetConf] = List(destination)
+
+  private val tableName: String = destination.table.map(_.fullName).get
+
+  private val columns1_1 =
+    Seq("grpmax_joint", "af_grpmax_joint", "an_grpmax_joint", "faf95_max_joint", "faf95_max_gen_anc_joint")
 
   "transformSingle" should "publish the joint, genomes and exomes metrics of each record" in {
     val fixture = getClass.getResource("/input_vcf/gnomadV4Joint.vcf").getPath
@@ -137,5 +148,51 @@ class GnomadJointV1Spec extends SparkSpec {
       "faf95_max_joint" -> "double",
       "faf95_max_gen_anc_joint" -> "string"
     )
+  }
+
+  private def transformedFixture(): DataFrame = {
+    val fixture = getClass.getResource("/input_vcf/gnomadV4Joint.vcf").getPath
+    val raw = spark.read.format("vcf").option("flattenInfoFields", "true").load(fixture)
+    job.transformSingle(Map(source.id -> raw))
+  }
+
+  private def onBranch(branch: String): DataFrame = spark.read.option("branch", branch).table(tableName)
+
+  // Both tests start from a table created with the 1.0 schema, as it exists before the 1.1 re-import.
+  private def publishVersion1_0(v1_1: DataFrame): Unit = {
+    spark.sql(s"DROP TABLE IF EXISTS $tableName")
+    job.loadSingle(v1_1.drop(columns1_1: _*))
+  }
+
+  "load" should "widen the 1.0 table when version 1.1 is re-imported" in {
+    val v1_1 = transformedFixture()
+    publishVersion1_0(v1_1)
+
+    job.loadSingle(v1_1)
+
+    val branch = onBranch("test")
+    branch.columns shouldBe v1_1.columns
+    val rows = branch.orderBy("start").collect()
+    rows should have length 3
+    rows(2).getAs[String]("grpmax_joint") shouldBe "nfe"
+    rows(2).getAs[Long]("an_grpmax_joint") shouldBe 68016L
+    withClue("main must stay empty: ") {
+      spark.table(tableName).count() shouldBe 0
+    }
+  }
+
+  it should "refuse a 1.1 write that puts the new columns before locus_hash" in {
+    val v1_1 = transformedFixture()
+    publishVersion1_0(v1_1)
+
+    val outOfOrder = v1_1.select((v1_1.columns.filterNot(_ == "locus_hash") :+ "locus_hash").map(col): _*)
+    val ex = the[IllegalArgumentException] thrownBy job.loadSingle(outOfOrder)
+    ex.getMessage should include("grpmax_joint is out of order, before locus_hash")
+
+    withClue("the failed write must leave the 1.0 table and data published: ") {
+      val branch = onBranch("test")
+      branch.columns shouldBe v1_1.drop(columns1_1: _*).columns
+      branch.count() shouldBe 3
+    }
   }
 }
