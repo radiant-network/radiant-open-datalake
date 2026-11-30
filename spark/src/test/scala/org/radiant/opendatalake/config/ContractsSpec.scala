@@ -24,7 +24,7 @@ class ContractsSpec extends AnyFlatSpec with Matchers {
     )
 
     contracts.forSource("gnomad_joint") should contain(
-      Contract(lineage = "1.0", releaseNotes = "doc/release-notes/gnomad_joint/v1.md")
+      Contract(lineage = "1.1", releaseNotes = "doc/release-notes/gnomad_joint/v1.md")
     )
 
     contracts.tablePrefixOf("clinvar") shouldBe Some("clinvar")

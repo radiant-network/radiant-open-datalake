@@ -26,7 +26,7 @@ class GnomadJointV1Spec extends SparkSpec {
     val raw = spark.read.format("vcf").option("flattenInfoFields", "true").load(fixture)
 
     val rows: Array[Row] = job.transformSingle(Map(source.id -> raw)).orderBy("start").collect()
-    rows should have length 2
+    rows should have length 3
 
     rows.head.schema.fieldNames should contain noneOf ("qual", "name")
 
@@ -72,11 +72,70 @@ class GnomadJointV1Spec extends SparkSpec {
     val result = job.transformSingle(Map(source.id -> raw)).orderBy("start")
     result.columns should not contain "locus"
 
-    // The two fixture records are chr22:10510033 T>C and chr22:10736031 G>A, i.e. 1-based VCF POS with
-    // the "chr" prefix stripped -- so "22-10510033-T-C" and "22-10736031-G-A". sha256 of each:
+    // The fixture records are chr22:10510033 T>C, chr22:10736031 G>A and chr22:10736038 G>T, i.e. 1-based
+    // VCF POS with the "chr" prefix stripped -- so "22-10510033-T-C", "22-10736031-G-A" and "22-10736038-G-T".
+    // sha256 of each:
     result.select("locus_hash").collect().map(_.getString(0)) shouldBe Array(
       "66c9587e56dbdbbcb274fab046c46e7386882cada1856e8c35af33e7a958adb5",
-      "46e20473e896337c714146733646828d8e1544dc4c014038f656e51f0d358a03"
+      "46e20473e896337c714146733646828d8e1544dc4c014038f656e51f0d358a03",
+      "f66d69c1d6033cd204e38981ca7d0befcaecc74349652ddc4d06ac25e889ed7a"
+    )
+  }
+
+  it should "publish the grpmax and FAF95 max joint fields, null when the record does not carry them" in {
+    val fixture = getClass.getResource("/input_vcf/gnomadV4Joint.vcf").getPath
+    val raw = spark.read.format("vcf").option("flattenInfoFields", "true").load(fixture)
+
+    val rows: Array[Row] = job.transformSingle(Map(source.id -> raw)).orderBy("start").collect()
+    val newColumns = Seq("grpmax_joint", "af_grpmax_joint", "an_grpmax_joint", "faf95_max_joint", "faf95_max_gen_anc_joint")
+
+    // chr22:10510033 T>C has AC_joint=0, so gnomAD emits none of the five fields.
+    val absent = rows(0)
+    for (column <- newColumns) {
+      withClue(s"$column should be null when the INFO field is missing: ") {
+        absent.isNullAt(absent.fieldIndex(column)) shouldBe true
+      }
+    }
+
+    // chr22:10736038 G>T, values copied from its INFO fields.
+    val present = rows(2)
+    present.getAs[Long]("start") shouldBe 10736038L
+    present.getAs[String]("grpmax_joint") shouldBe "nfe"
+    present.getAs[Double]("af_grpmax_joint") shouldBe 2.94048e-05 +- 1e-11
+    present.getAs[Long]("an_grpmax_joint") shouldBe 68016L
+    present.getAs[Double]("faf95_max_joint") shouldBe 4.88e-06 +- 1e-12
+    present.getAs[String]("faf95_max_gen_anc_joint") shouldBe "nfe"
+  }
+
+  it should "keep the 1.0 columns in place and append the 1.1 columns after them" in {
+    val fixture = getClass.getResource("/input_vcf/gnomadV4Joint.vcf").getPath
+    val raw = spark.read.format("vcf").option("flattenInfoFields", "true").load(fixture)
+
+    val fields = job.transformSingle(Map(source.id -> raw)).schema.fields.map(f => f.name -> f.dataType.simpleString)
+    fields shouldBe Array(
+      "chromosome" -> "string",
+      "start" -> "bigint",
+      "end" -> "bigint",
+      "reference" -> "string",
+      "alternate" -> "string",
+      "ac_joint" -> "bigint",
+      "af_joint" -> "double",
+      "an_joint" -> "bigint",
+      "hom_joint" -> "bigint",
+      "ac_genomes" -> "bigint",
+      "af_genomes" -> "double",
+      "an_genomes" -> "bigint",
+      "hom_genomes" -> "bigint",
+      "ac_exomes" -> "bigint",
+      "af_exomes" -> "double",
+      "an_exomes" -> "bigint",
+      "hom_exomes" -> "bigint",
+      "locus_hash" -> "string",
+      "grpmax_joint" -> "string",
+      "af_grpmax_joint" -> "double",
+      "an_grpmax_joint" -> "bigint",
+      "faf95_max_joint" -> "double",
+      "faf95_max_gen_anc_joint" -> "string"
     )
   }
 }
