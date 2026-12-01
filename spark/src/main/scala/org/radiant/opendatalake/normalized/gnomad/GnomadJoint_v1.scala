@@ -42,7 +42,8 @@ case class GnomadJoint_v1(rc: RuntimeETLContext, version: String, rawStorage: St
         flattenInfo(df): _*
       )
 
-    Locus.withLocusHash(intermediate.select(
+    // Iceberg schema evolution appends new columns after locus_hash and rejects a write that has them elsewhere.
+    Locus.withLocusHash(intermediate).select(
       $"chromosome",
       $"start",
       $"end",
@@ -60,7 +61,13 @@ case class GnomadJoint_v1(rc: RuntimeETLContext, version: String, rawStorage: St
       $"af_exomes",
       $"an_exomes".cast("long"),
       $"nhomalt_exomes".cast("long") as "hom_exomes",
-    ))
+      $"locus_hash",
+      $"grpmax_joint",
+      $"af_grpmax_joint",
+      $"an_grpmax_joint".cast("long"),
+      $"fafmax_faf95_max_joint" as "faf95_max_joint",
+      $"fafmax_faf95_max_gen_anc_joint" as "faf95_max_gen_anc_joint",
+    )
   }
 
   override val defaultRepartition: DataFrame => DataFrame = RepartitionByRange(columnNames = Seq("chromosome", "start"), n = Some(1000))
