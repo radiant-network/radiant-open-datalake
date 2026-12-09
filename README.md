@@ -45,6 +45,7 @@ Imported on demand.
 | [Ensembl](https://www.ensembl.org/) (transcripts) | `ensembl_transcript_v1` | [v1](spark/doc/release-notes/ensembl_transcript/v1.md) |
 | [Ensembl](https://www.ensembl.org/) (exons) | `ensembl_exon_v1` | [v1](spark/doc/release-notes/ensembl_exon/v1.md) |
 | [Ensembl](https://www.ensembl.org/) (exons by gene) | `ensembl_exon_by_gene_v1` | [v1](spark/doc/release-notes/ensembl_exon_by_gene/v1.md) |
+| [Ensembl](https://www.ensembl.org/) (coding sequences) | `ensembl_cds_v1` | [v1](spark/doc/release-notes/ensembl_cds/v1.md) |
 | [NCBI MANE](https://www.ncbi.nlm.nih.gov/refseq/MANE/) | `mane_v1` | [v1](spark/doc/release-notes/mane/v1.md) |
 
 #### Downloading dbNSFP

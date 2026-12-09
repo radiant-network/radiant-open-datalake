@@ -33,8 +33,8 @@ object ImportPublicTable {
   def ddd(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =
     ContractRunner.run("ddd", rc, version.value, rawStorage.value, database = Some(database.value), warehouse = Some(warehouse.value))
 
-  /** One Ensembl GFF3 release feeds four contract tables; each is its own contract source in contracts.yml. */
-  private val EnsemblSources = Seq("ensembl_gene", "ensembl_transcript", "ensembl_exon", "ensembl_exon_by_gene")
+  /** One Ensembl GFF3 release feeds five contract tables; each is its own contract source in contracts.yml. */
+  private val EnsemblSources = Seq("ensembl_gene", "ensembl_transcript", "ensembl_exon", "ensembl_exon_by_gene", "ensembl_cds")
 
   @main
   def ensembl(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =

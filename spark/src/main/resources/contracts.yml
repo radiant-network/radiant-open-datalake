@@ -39,6 +39,11 @@ sources:
     contracts:
       - lineage: "1.0"
         release_notes: "doc/release-notes/ddd/v1.md"
+  ensembl_cds:
+    table_prefix: "ensembl_cds"
+    contracts:
+      - lineage: "1.0"
+        release_notes: "doc/release-notes/ensembl_cds/v1.md"
   ensembl_exon:
     table_prefix: "ensembl_exon"
     contracts:

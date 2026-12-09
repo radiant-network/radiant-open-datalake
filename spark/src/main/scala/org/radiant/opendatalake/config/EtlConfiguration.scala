@@ -123,6 +123,7 @@ object EtlConfiguration extends App {
       buildNormalizedDatasetConf(database, "dbsnp", partitionby = List("chromosome")),
       buildNormalizedDatasetConf(database, "ddd", repartition = Some(Coalesce())),
       DatasetConf("normalized_ddd_gene_set", iceberg_storage_id, "/normalized/ddd_gene_set", ICEBERG, OverWrite, partitionby = List(), table = table("ddd_gene_set")),
+      buildNormalizedDatasetConf(database, "ensembl_cds", repartition = Some(Coalesce())),
       buildNormalizedDatasetConf(database, "ensembl_exon", repartition = Some(Coalesce())),
       buildNormalizedDatasetConf(database, "ensembl_exon_by_gene", repartition = Some(Coalesce())),
       buildNormalizedDatasetConf(database, "ensembl_gene", repartition = Some(Coalesce())),
