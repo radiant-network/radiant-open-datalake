@@ -141,9 +141,15 @@ class EnsemblV1Spec extends SparkSpec with CreateDatabasesBeforeAll with CleanUp
   }
 
   "cds" should "emit one row per (CDS segment, transcript), with the transcript's gene and MANE flags" in {
-    val rows = transformed(cds).collect()
+    val df = transformed(cds)
+    df.columns should contain theSameElementsInOrderAs Seq(
+      "chromosome", "start", "end", "gene_id", "transcript_id", "protein_id", "is_mane_select", "is_canonical",
+      "is_mane_plus_clinical", "strand", "phase", "length", "protein_version"
+    )
+    val rows = df.collect()
     rows should have length 7
     rows.map(_.getAs[String]("gene_id")).toSet shouldBe Set(HES3)
+    rows.map(r => (r.getAs[String]("chromosome"), r.getAs[String]("strand"))).toSet shouldBe Set(("1", "+"))
 
     // The first MANE exon, ENSE00003996080, is UTR only: no CDS row.
     val mane = rows.filter(_.getAs[String]("transcript_id") == ManeTranscript).sortBy(_.getAs[Long]("start"))
@@ -152,14 +158,17 @@ class EnsemblV1Spec extends SparkSpec with CreateDatabasesBeforeAll with CleanUp
     mane.map(_.getAs[Int]("phase")) shouldBe Seq(0, 0, 2)
     mane.foreach { r =>
       r.getAs[Boolean]("is_mane_select") shouldBe true
+      r.getAs[Boolean]("is_canonical") shouldBe true
       r.getAs[Boolean]("is_mane_plus_clinical") shouldBe false
       r.getAs[String]("protein_id") shouldBe "ENSP00000367130"
+      r.getAs[Int]("protein_version") shouldBe 3
     }
     mane.head.getAs[Long]("length") shouldBe 81L // 6244366..6244446, both ends inclusive
 
     val other = rows.filter(_.getAs[String]("transcript_id") == OtherTranscript)
     other should have length 4
     other.map(_.getAs[Boolean]("is_mane_select")).toSet shouldBe Set(false)
+    other.map(_.getAs[Boolean]("is_canonical")).toSet shouldBe Set(false)
   }
 
   "load" should "publish every table on the release branch, tag it latest and leave main empty" in {

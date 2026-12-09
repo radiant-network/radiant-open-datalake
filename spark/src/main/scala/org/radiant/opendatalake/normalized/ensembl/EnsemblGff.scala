@@ -93,7 +93,7 @@ object EnsemblGff {
       .select(
         col("chromosome"), col("start"), col("end"), col("gene_id"), col("transcript_id"), col("protein_id"),
         col("is_mane_select"), col("is_canonical"), col("is_mane_plus_clinical"), col("strand"), col("phase"),
-        col("length")
+        col("length"), col("version").cast("int") as "protein_version"
       )
   }
 
