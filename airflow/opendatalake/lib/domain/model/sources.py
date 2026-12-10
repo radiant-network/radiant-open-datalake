@@ -281,7 +281,7 @@ class _Source(Enum):
     )
 
     # The `version` param is the Ensembl release number (e.g. `114`): it selects the FTP release and becomes
-    # the published branch of the four ensembl_* tables, which the single `ensembl` Spark command builds.
+    # the published branch of the five ensembl_* tables, which the single `ensembl` Spark command builds.
     ENSEMBL = SourceConfig(
         short_name="ensembl",
         display_name="Ensembl",

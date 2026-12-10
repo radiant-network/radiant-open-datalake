@@ -25,12 +25,14 @@ class EnsemblV1Spec extends SparkSpec with CreateDatabasesBeforeAll with CleanUp
   private def transcript = EnsemblTranscript_v1(TestETLContext(), version, rawStorage, tablePrefix = "ensembl_transcript")
   private def exon = EnsemblExon_v1(TestETLContext(), version, rawStorage, tablePrefix = "ensembl_exon")
   private def exonByGene = EnsemblExonByGene_v1(TestETLContext(), version, rawStorage, tablePrefix = "ensembl_exon_by_gene")
+  private def cds = EnsemblCds_v1(TestETLContext(), version, rawStorage, tablePrefix = "ensembl_cds")
 
   private def jobs: Seq[(ContractETLP, String)] = Seq(
     gene -> "ensembl_gene_v1",
     transcript -> "ensembl_transcript_v1",
     exon -> "ensembl_exon_v1",
-    exonByGene -> "ensembl_exon_by_gene_v1"
+    exonByGene -> "ensembl_exon_by_gene_v1",
+    cds -> "ensembl_cds_v1"
   )
 
   private val destinations: List[DatasetConf] = jobs.map(_._1.mainDestination).toList
@@ -136,6 +138,37 @@ class EnsemblV1Spec extends SparkSpec with CreateDatabasesBeforeAll with CleanUp
       "gene_id", "exon_id", "chromosome", "start", "end", "transcript_ids", "version", "type", "strand", "name",
       "constitutive", "ensembl_end_phase", "ensembl_phase", "length"
     )
+  }
+
+  "cds" should "emit one row per (CDS segment, transcript), with the transcript's gene and MANE flags" in {
+    val df = transformed(cds)
+    df.columns should contain theSameElementsInOrderAs Seq(
+      "chromosome", "start", "end", "gene_id", "transcript_id", "protein_id", "is_mane_select", "is_canonical",
+      "is_mane_plus_clinical", "strand", "phase", "length", "protein_version"
+    )
+    val rows = df.collect()
+    rows should have length 7
+    rows.map(_.getAs[String]("gene_id")).toSet shouldBe Set(HES3)
+    rows.map(r => (r.getAs[String]("chromosome"), r.getAs[String]("strand"))).toSet shouldBe Set(("1", "+"))
+
+    // The first MANE exon, ENSE00003996080, is UTR only: no CDS row.
+    val mane = rows.filter(_.getAs[String]("transcript_id") == ManeTranscript).sortBy(_.getAs[Long]("start"))
+    mane.map(r => (r.getAs[Long]("start"), r.getAs[Long]("end"))) shouldBe
+      Seq((6244366L, 6244446L), (6244548L, 6244629L), (6245110L, 6245507L))
+    mane.map(_.getAs[Int]("phase")) shouldBe Seq(0, 0, 2)
+    mane.foreach { r =>
+      r.getAs[Boolean]("is_mane_select") shouldBe true
+      r.getAs[Boolean]("is_canonical") shouldBe true
+      r.getAs[Boolean]("is_mane_plus_clinical") shouldBe false
+      r.getAs[String]("protein_id") shouldBe "ENSP00000367130"
+      r.getAs[Int]("protein_version") shouldBe 3
+    }
+    mane.head.getAs[Long]("length") shouldBe 81L // 6244366..6244446, both ends inclusive
+
+    val other = rows.filter(_.getAs[String]("transcript_id") == OtherTranscript)
+    other should have length 4
+    other.map(_.getAs[Boolean]("is_mane_select")).toSet shouldBe Set(false)
+    other.map(_.getAs[Boolean]("is_canonical")).toSet shouldBe Set(false)
   }
 
   "load" should "publish every table on the release branch, tag it latest and leave main empty" in {

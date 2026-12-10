@@ -2,7 +2,6 @@ package org.radiant.opendatalake
 
 import bio.ferlab.datalake.commons.config.RuntimeETLContext
 import org.radiant.opendatalake.contracts.ContractRunner
-import org.radiant.opendatalake.enriched.Genes
 import org.radiant.opendatalake.normalized._
 import org.radiant.opendatalake.normalized.gnomad._
 import org.radiant.opendatalake.normalized.refseq.{RefSeqAnnotation, RefSeqHumanGenes}
@@ -34,8 +33,8 @@ object ImportPublicTable {
   def ddd(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =
     ContractRunner.run("ddd", rc, version.value, rawStorage.value, database = Some(database.value), warehouse = Some(warehouse.value))
 
-  /** One Ensembl GFF3 release feeds four contract tables; each is its own contract source in contracts.yml. */
-  private val EnsemblSources = Seq("ensembl_gene", "ensembl_transcript", "ensembl_exon", "ensembl_exon_by_gene")
+  /** One Ensembl GFF3 release feeds five contract tables; each is its own contract source in contracts.yml. */
+  private val EnsemblSources = Seq("ensembl_gene", "ensembl_transcript", "ensembl_exon", "ensembl_exon_by_gene", "ensembl_cds")
 
   @main
   def ensembl(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =
@@ -61,9 +60,6 @@ object ImportPublicTable {
   @main
   def gnomad_constraint(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =
     ContractRunner.run("gnomad_constraint", rc, version.value, rawStorage.value, database = Some(database.value), warehouse = Some(warehouse.value))
-
-  @main
-  def genes(rc: RuntimeETLContext): Unit = Genes.run(rc)
 
   /** One HGNC release feeds three contract tables; each is its own contract source in contracts.yml. */
   private val HgncSources = Seq("hgnc", "hgnc_withdrawn", "hgnc_xref")

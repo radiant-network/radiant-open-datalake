@@ -4,7 +4,7 @@ import org.apache.spark.sql.DataFrame
 import org.apache.spark.sql.functions._
 
 /**
- * Transformations shared by the four Ensembl contracts (gene, transcript, exon, exon_by_gene), all built from
+ * Transformations shared by the five Ensembl contracts (gene, transcript, exon, exon_by_gene, cds), all built from
  * one Ensembl GFF3 release read with Glow's `gff` reader.
  *
  * Glow reports `start` 0-based, so it is shifted back to the 1-based coordinate Ensembl publishes. The GFF
@@ -74,6 +74,26 @@ object EnsemblGff {
         col("is_mane_plus_clinical"), col("type"), col("strand"),
         col("Name") as "name", col("constitutive"), col("ensembl_end_phase"), col("ensembl_phase"), col("rank"),
         col("transcript_support_level"), col("tags"), col("length")
+      )
+  }
+
+  /**
+   * One row per (CDS segment, transcript). Like exons, CDS rows carry no gene or transcript attributes, so they
+   * come from the parent transcript. `phase` is the GFF phase, set on CDS rows only.
+   */
+  def cds(base: DataFrame): DataFrame = {
+    val parentTranscript =
+      transcripts(base).select("transcript_id", "gene_id", "is_mane_select", "is_canonical", "is_mane_plus_clinical")
+
+    base
+      .where(col("type") === "CDS")
+      .drop("gene_id")
+      .withColumn("transcript_id", regexp_replace(col("Parent")(0), "transcript:", ""))
+      .join(parentTranscript, Seq("transcript_id"))
+      .select(
+        col("chromosome"), col("start"), col("end"), col("gene_id"), col("transcript_id"), col("protein_id"),
+        col("is_mane_select"), col("is_canonical"), col("is_mane_plus_clinical"), col("strand"), col("phase"),
+        col("length"), col("version").cast("int") as "protein_version"
       )
   }
 
