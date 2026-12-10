@@ -2,10 +2,13 @@ package org.radiant.opendatalake.normalized.io
 
 import bio.ferlab.datalake.commons.config.{Configuration, DatalakeConf, DatasetConf, SimpleConfiguration}
 import bio.ferlab.datalake.spark3.implicits.DatasetConfImplicits._
+import org.apache.hadoop.fs.Path
 import org.apache.spark.sql.types.StructType
 import org.apache.spark.sql.{DataFrame, SparkSession}
 
 object RawInput {
+
+  private val VersionToken = "{{VERSION}}"
 
   /**
   	Read a raw dataset for a specific source version, injecting the raw storage root at runtime.
@@ -16,6 +19,22 @@ object RawInput {
   ): DataFrame = {
     val (dataset, overridden) = resolve(datasetId, version, rawStorage)
     dataset.read(overridden, spark)
+  }
+
+  /**
+    The versions present under the raw storage root, oldest first: every match of the dataset's `{{VERSION}}`
+    segment, so a job can read all of them through [[readVersioned]].
+    */
+  def listVersions(datasetId: String, rawStorage: String)(
+      implicit conf: Configuration,
+      spark: SparkSession
+  ): Seq[String] = {
+    val (dataset, overridden) = resolve(datasetId, "*", rawStorage)
+    val pattern = new Path(dataset.location(overridden))
+    val template = conf.getDataset(datasetId).path
+    val suffix = template.substring(template.indexOf(VersionToken) + VersionToken.length)
+    val matches = Option(pattern.getFileSystem(spark.sparkContext.hadoopConfiguration).globStatus(pattern)).getOrElse(Array.empty)
+    matches.map(_.getPath.toString.stripSuffix(suffix).split("/").last).sorted.toSeq
   }
 
   /**
@@ -54,6 +73,6 @@ object RawInput {
         sparkconf = conf.sparkconf
       )
     )
-    (dataset.replacePath("{{VERSION}}", version), overridden)
+    (dataset.replacePath(VersionToken, version), overridden)
   }
 }

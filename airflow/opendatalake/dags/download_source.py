@@ -1,3 +1,4 @@
+import logging
 import re
 from datetime import timedelta
 from pathlib import Path
@@ -9,20 +10,30 @@ from airflow.sdk import Metadata, dag, task, task_group
 from opendatalake.lib import config
 from opendatalake.lib.assets import downloaded_source_asset, new_source_version_asset
 from opendatalake.lib.domain.download import S3Downloader
+from opendatalake.lib.domain.landed import landed_file_key
 from opendatalake.lib.domain.model.config import DownloadConfig
 from opendatalake.lib.domain.model.sources import (
     get_all_source_ids,
     get_display_name,
     get_download_config_at_index,
     get_download_configs,
+    get_history_versions,
+    get_latest_version,
     get_supported_versions,
     get_update_mode,
     is_auto_update,
     requires_download_url,
     requires_headers_param,
+    tracks_history,
 )
 from opendatalake.lib.operators.ecs import PythonScriptOperator
-from opendatalake.lib.tasks import download_url_param, get_version, headers_param, version_param
+from opendatalake.lib.tasks import (
+    download_url_param,
+    get_version,
+    headers_param,
+    history_start_param,
+    version_param,
+)
 
 
 def _parse_headers_param(raw: str | None) -> dict:
@@ -51,6 +62,22 @@ def direct_upload(source: str, prefix: str, version: str, download_index: int, p
         download_conf.set_headers(_parse_headers_param((params or {}).get("headers")))
     downloader = S3Downloader(s3_prefix=prefix, version=version, download_conf=download_conf)
     downloader.direct_upload()
+
+
+@task(pool=config.DIRECT_UPLOAD_TASKS_POOL, task_display_name="[PyOp] Download Missing History")
+def download_history(source: str, version: str, params: dict | None = None):
+    """Lands the `keep_history` files of every version older than `version` that raw does not hold yet."""
+    s3 = S3Hook(config.s3_conn_id)
+    history_configs = [c for c in get_download_configs(source) if c.keep_history]
+    start = (params or {}).get("history_start")
+    for past_version in get_history_versions(source, before=version, start=start):
+        prefix = config.raw_landing_prefix(source, past_version)
+        for download_conf in history_configs:
+            key = landed_file_key(source, past_version, download_conf)
+            if s3.check_for_key(key, bucket_name=config.raw_datalake_bucket):
+                continue
+            logging.info("Version %s of source %s is missing from raw, downloading it", past_version, source)
+            S3Downloader(s3_prefix=prefix, version=past_version, download_conf=download_conf, s3=s3).direct_upload()
 
 
 def upload_via_local_copy(
@@ -142,13 +169,20 @@ def _make_download_source_dag(source_id: str):
 
     # Manual URL-based sources (e.g. dbNSFP) take the archive URL at trigger time.
     supported_versions = get_supported_versions(source_id)
-    params = version_param(supported_versions)
+    keeps_history = tracks_history(source_id)
+    when_empty = "Empty on a manual run processes the latest version published" if keeps_history else None
+    params = version_param(supported_versions, when_empty=when_empty)
     if requires_download_url(source_id):
         params = {**params, **download_url_param()}
 
     # Never persisted, only at trigger time
     if requires_headers_param(source_id):
         params = {**params, **headers_param()}
+
+    # A history source run with no version processes the latest one.
+    default_version = (lambda: get_latest_version(source_id)) if keeps_history else None
+    if keeps_history:
+        params = {**params, **history_start_param()}
 
     @dag(
         dag_id=f"{config.DAG_ID_PREFIX}-download-{source_id}",
@@ -210,12 +244,17 @@ def _make_download_source_dag(source_id: str):
             yield Metadata(asset=output_asset, extra={"version": version})
 
         version = get_version(
-            input_asset, asset_active=is_auto_update(source_id), supported_versions=supported_versions
+            input_asset,
+            asset_active=is_auto_update(source_id),
+            supported_versions=supported_versions,
+            default_version=default_version,
         )
         prefix = get_prefix(version)
         download_tasks = download_files(prefix, version)
         finalize_download_task = finalize_download(version, prefix)
         download_tasks >> finalize_download_task
+        if keeps_history:
+            download_history(source_id, version) >> finalize_download_task
 
     _download()
 

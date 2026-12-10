@@ -7,7 +7,12 @@ from airflow.exceptions import AirflowException
 from airflow.sdk.definitions.timetables.assets import AssetTriggeredTimetable
 from airflow.sdk.definitions.timetables.simple import NullTimetable
 
-from opendatalake.dags.download_source import _parse_headers_param, direct_upload, stream_unzip_download
+from opendatalake.dags.download_source import (
+    _parse_headers_param,
+    direct_upload,
+    download_history,
+    stream_unzip_download,
+)
 
 
 def test_dag_loads_without_errors(dag_bag):
@@ -242,3 +247,53 @@ def test_mane_download_dag_offers_only_the_release_matching_ensembl(dag_bag):
 def test_open_source_download_dag_keeps_a_free_text_version(dag_bag):
     param = dag_bag.get_dag(dag_id="opendatalake-download-ensembl").params.get_param("version")
     assert "enum" not in param.schema
+
+
+def test_history_source_download_dag_has_history_start_and_task(dag_bag):
+    dag = dag_bag.get_dag(dag_id="opendatalake-download-hgnc")
+    assert "history_start" in dag.params
+    assert "download_history" in dag.task_ids
+    assert dag.get_task("download_history").downstream_task_ids == {"finalize_download"}
+    description = dag.params.get_param("version").description
+    assert "Empty on a manual run processes the latest version published" in description
+
+
+def test_other_source_download_dag_has_no_history(dag_bag):
+    dag = dag_bag.get_dag(dag_id="opendatalake-download-clinvar")
+    assert "history_start" not in dag.params
+    assert "download_history" not in dag.task_ids
+    assert "Required only when triggering this DAG manually" in dag.params.get_param("version").description
+
+
+def _run_download_history(landed_keys, params=None):
+    versions = ["2025-04-01", "2025-05-06", "2025-06-03", "2025-07-01", "2025-08-01"]
+    s3 = MagicMock()
+    s3.check_for_key.side_effect = lambda key, bucket_name: key in landed_keys
+    with (
+        patch("opendatalake.dags.download_source.S3Hook", return_value=s3),
+        patch("opendatalake.dags.download_source.S3Downloader") as downloader,
+        patch("opendatalake.lib.domain.source_configs.hgnc.HgncSourceConfig.list_versions", return_value=versions),
+    ):
+        download_history.function("hgnc", "2025-08-01", params=params)
+    return [
+        (call.kwargs["version"], call.kwargs["s3_prefix"], call.kwargs["download_conf"].name)
+        for call in downloader.call_args_list
+    ]
+
+
+def test_download_history_lands_missing_versions_oldest_first():
+    downloads = _run_download_history(landed_keys={"raw/landing/hgnc/2025-06-03/hgnc_complete_set.txt"})
+    assert downloads == [
+        ("2025-05-06", "raw/landing/hgnc/2025-05-06", "hgnc_complete_set.txt"),
+        ("2025-07-01", "raw/landing/hgnc/2025-07-01", "hgnc_complete_set.txt"),
+    ]
+
+
+def test_download_history_starts_at_the_history_start_param():
+    downloads = _run_download_history(landed_keys=set(), params={"history_start": "2025-06-15"})
+    assert [version for version, _, _ in downloads] == ["2025-07-01"]
+
+
+def test_download_history_does_nothing_when_all_is_landed():
+    landed = {f"raw/landing/hgnc/{v}/hgnc_complete_set.txt" for v in ("2025-05-06", "2025-06-03", "2025-07-01")}
+    assert _run_download_history(landed_keys=landed) == []

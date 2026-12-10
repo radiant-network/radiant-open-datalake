@@ -42,6 +42,8 @@ class DownloadConfig:
     # Runtime hook: when set, the DAG's `headers` param (parsed to a dict) is passed to this callable
     # instead of being read from an env var or secret store. See download_source.py's direct_upload task.
     set_headers: Callable[[dict], None] | None = None
+    # Of a source with `history_start`: this file is also landed for every older version still missing.
+    keep_history: bool = False
 
     def __post_init__(self):
         if not self.url_from_param and not self.download_url:
@@ -93,10 +95,19 @@ class SourceConfig:
     # The only versions this code can download and import, oldest first. When set, the DAGs offer exactly
     # these in a drop-down and reject any other version at run time. None means any version is accepted.
     supported_versions: tuple[str, ...] | None = None
+    # Oldest version to keep in raw. When set, each download also lands the versions missing since then,
+    # which needs `list_versions` and at least one `keep_history` download config.
+    history_start: str | None = None
 
     def __post_init__(self):
         if self.supported_versions is not None and not self.supported_versions:
             raise ValueError(f"{self.short_name}: supported_versions must be None or non-empty")
+        if self.history_start is not None and not any(c.keep_history for c in self.download_configs):
+            raise ValueError(f"{self.short_name}: history_start needs a download config with keep_history")
+
+    def list_versions(self) -> list[str]:
+        """Override to list every version the source publishes, oldest first. Versions must sort as strings."""
+        raise NotImplementedError()
 
     def get_latest_version(self) -> str:
         """Override this method to specify how to retrieve the latest version for a source.

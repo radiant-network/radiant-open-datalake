@@ -79,6 +79,21 @@ sources:
     contracts:
       - lineage: "1.0"
         release_notes: "doc/release-notes/gnomad_sv/v1.md"
+  hgnc:
+    table_prefix: "hgnc"
+    contracts:
+      - lineage: "1.0"
+        release_notes: "doc/release-notes/hgnc/v1.md"
+  hgnc_withdrawn:
+    table_prefix: "hgnc_withdrawn"
+    contracts:
+      - lineage: "1.0"
+        release_notes: "doc/release-notes/hgnc_withdrawn/v1.md"
+  hgnc_xref:
+    table_prefix: "hgnc_xref"
+    contracts:
+      - lineage: "1.0"
+        release_notes: "doc/release-notes/hgnc_xref/v1.md"
   hpo_genes:
     table_prefix: "hpo_genes"
     contracts:

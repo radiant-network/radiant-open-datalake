@@ -10,6 +10,7 @@ from opendatalake.lib.domain.source_configs import (
     GnomadConstraintSourceConfig,
     GnomadJointSourceConfig,
     GnomadSVSourceConfig,
+    HgncSourceConfig,
     HpoSourceConfig,
     MondoSourceConfig,
     OmimSourceConfig,
@@ -175,6 +176,43 @@ def ddd_listing_html() -> str:
  </body>
 </html>
 """
+
+
+@pytest.fixture
+def hgnc_source_config() -> HgncSourceConfig:
+    return HgncSourceConfig(
+        short_name="hgnc",
+        display_name="HGNC",
+        website="https://www.genenames.org/",
+        listing_url=(
+            "https://storage.googleapis.com/storage/v1/b/public-download-files/o"
+            "?prefix=hgnc/archive/archive/monthly/tsv/hgnc_complete_set_&fields=items(name),nextPageToken"
+        ),
+        download_configs=[
+            DownloadConfig(
+                download_url=lambda version: (
+                    "https://storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/tsv/"
+                    f"hgnc_complete_set_{version}.txt"
+                ),
+                name="hgnc_complete_set.txt",
+                label="test",
+            )
+        ],
+        update_mode=UpdateMode.AUTO,
+    )
+
+
+@pytest.fixture
+def hgnc_listing_json() -> dict:
+    prefix = "hgnc/archive/archive/monthly/tsv/"
+    return {
+        "items": [
+            {"name": f"{prefix}hgnc_complete_set_2026-10-06.txt"},
+            {"name": f"{prefix}hgnc_complete_set_2026-10-06.json"},
+            {"name": f"{prefix}hgnc_complete_set_2026-12-04.txt"},
+            {"name": f"{prefix}hgnc_complete_set_2025-05-06.txt"},
+        ]
+    }
 
 
 @pytest.fixture

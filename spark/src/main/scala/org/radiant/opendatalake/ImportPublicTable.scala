@@ -65,6 +65,15 @@ object ImportPublicTable {
   @main
   def genes(rc: RuntimeETLContext): Unit = Genes.run(rc)
 
+  /** One HGNC release feeds three contract tables; each is its own contract source in contracts.yml. */
+  private val HgncSources = Seq("hgnc", "hgnc_withdrawn", "hgnc_xref")
+
+  @main
+  def hgnc(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =
+    HgncSources.foreach(source =>
+      ContractRunner.run(source, rc, version.value, rawStorage.value, database = Some(database.value), warehouse = Some(warehouse.value))
+    )
+
   @main
   def hpo(rc: RuntimeETLContext): Unit = HPOGeneSet.run(rc)
 
