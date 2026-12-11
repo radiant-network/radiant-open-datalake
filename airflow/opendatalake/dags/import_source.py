@@ -2,12 +2,14 @@ from airflow.sdk import Metadata, XComArg, dag, task
 
 from opendatalake.lib import config
 from opendatalake.lib.assets import downloaded_source_asset, imported_source_asset
+from opendatalake.lib.domain.landed import latest_landed_version
 from opendatalake.lib.domain.model.sources import (
     get_all_source_ids,
     get_display_name,
     get_import_config,
     get_supported_versions,
     get_update_mode,
+    tracks_history,
 )
 from opendatalake.lib.operators.emr import EmrServerlessJobOperator, job_name_timestamp
 from opendatalake.lib.tasks import get_version, version_param
@@ -55,12 +57,16 @@ def _make_import_source_dag(source_id: str):
     output_asset = imported_source_asset(source_id)
     display_name = get_display_name(source_id)
     supported_versions = get_supported_versions(source_id)
+    # A history source run with no version imports the latest one already in raw.
+    keeps_history = tracks_history(source_id)
+    default_version = (lambda: latest_landed_version(source_id)) if keeps_history else None
+    when_empty = "Empty on a manual run imports the latest version landed in raw" if keeps_history else None
 
     @dag(
         dag_id=f"{config.DAG_ID_PREFIX}-import-{source_id}",
         dag_display_name=f"{config.DAG_DISPLAY_NAME_PREFIX} - Import {display_name}",
         schedule=input_asset,
-        params=version_param(supported_versions),
+        params=version_param(supported_versions, when_empty=when_empty),
         tags=config.DAG_DEFAULT_TAGS
         + [f"{config.DAG_ID_PREFIX}_{t}" for t in [source_id, "import", get_update_mode(source_id)]],
         catchup=False,
@@ -70,7 +76,7 @@ def _make_import_source_dag(source_id: str):
         def finalize_import(version):
             yield Metadata(asset=output_asset, extra={"version": version})
 
-        version = get_version(input_asset, supported_versions=supported_versions)
+        version = get_version(input_asset, supported_versions=supported_versions, default_version=default_version)
         import_task = build_import_operator(source_id, version)
         import_task >> finalize_import(version)
 

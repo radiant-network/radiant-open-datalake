@@ -111,3 +111,24 @@ def test_get_version_rejects_an_unsupported_param_version():
     asset = DummyAsset("test-asset")
     with pytest.raises(ValueError, match="is not supported"):
         get_version(asset, asset_active=False, supported_versions=("4.1.2",), params={"version": "2.1.1"})
+
+
+def test_get_version_falls_back_to_default_version():
+    asset = DummyAsset("test-asset")
+    result = get_version(asset, default_version=lambda: "latest", triggering_asset_events={asset: []}, params={})
+    assert result == "latest"
+
+
+def test_get_version_inactive_asset_falls_back_to_default_version():
+    asset = DummyAsset("test-asset")
+    assert get_version(asset, asset_active=False, default_version=lambda: "latest", params={}) == "latest"
+
+
+def test_get_version_param_precedes_default_version():
+    asset = DummyAsset("test-asset")
+    default_version = MagicMock()
+    result = get_version(
+        asset, default_version=default_version, triggering_asset_events={asset: []}, params={"version": "v1"}
+    )
+    assert result == "v1"
+    default_version.assert_not_called()

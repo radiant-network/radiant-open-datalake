@@ -10,6 +10,7 @@ from opendatalake.lib.domain.source_configs import (
     GnomadConstraintSourceConfig,
     GnomadJointSourceConfig,
     GnomadSVSourceConfig,
+    HgncSourceConfig,
     HpoSourceConfig,
     MondoSourceConfig,
     OmimSourceConfig,
@@ -213,6 +214,38 @@ class _Source(Enum):
         import_config=ImportConfig(spark_command="ddd"),
     )
 
+    # The version is the date of the latest monthly archive; the file name in S3 stays fixed. `withdrawn.txt` is
+    # cumulative and has no archive for every date, so it is always the live file.
+    HGNC = HgncSourceConfig(
+        short_name="hgnc",
+        display_name="HGNC",
+        website="https://www.genenames.org/",
+        listing_url=(
+            "https://storage.googleapis.com/storage/v1/b/public-download-files/o"
+            "?prefix=hgnc/archive/archive/monthly/tsv/hgnc_complete_set_&fields=items(name),nextPageToken"
+        ),
+        download_configs=[
+            DownloadConfig(
+                download_url=lambda version: (
+                    "https://storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/tsv/"
+                    f"hgnc_complete_set_{version}.txt"
+                ),
+                name="hgnc_complete_set.txt",
+                label="complete-set",
+                keep_history=True,
+            ),
+            DownloadConfig(
+                download_url="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt",
+                name="withdrawn.txt",
+                label="withdrawn",
+            ),
+        ],
+        update_mode=UpdateMode.AUTO,
+        import_config=ImportConfig(spark_command="hgnc"),
+        # The oldest monthly archive: migrated data can carry gene ids older than the VEP cache.
+        history_start="2021-03-01",
+    )
+
     SPLICEAI = SpliceAiSourceConfig()
 
     TOPMED_BRAVO = TopMedBravoSourceConfig()
@@ -378,6 +411,19 @@ def get_update_mode(source: str) -> str:
 
 def get_latest_version(source: str) -> str:
     return _get_source(source).value.get_latest_version()
+
+
+def tracks_history(source: str) -> bool:
+    return _get_source(source).value.history_start is not None
+
+
+def get_history_versions(source: str, before: str, start: str | None = None) -> list[str]:
+    """Versions of a history source from `start` (default: its `history_start`) up to `before`, excluded."""
+    config = _get_source(source).value
+    if config.history_start is None:
+        raise ValueError(f"Source '{source}' keeps no history; declare history_start in sources.py.")
+    first = start or config.history_start
+    return [v for v in config.list_versions() if first <= v < before]
 
 
 def get_supported_versions(source: str) -> tuple[str, ...] | None:

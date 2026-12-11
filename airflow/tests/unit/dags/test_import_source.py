@@ -149,3 +149,14 @@ def test_orphanet_import_config_uses_orphanet_command():
 def test_pinned_source_import_dag_offers_only_supported_versions(dag_bag):
     param = dag_bag.get_dag(dag_id="opendatalake-import-1000_genomes").params.get_param("version")
     assert param.schema["enum"] == ["20130502"]
+
+
+def test_history_source_import_dag_version_is_optional(dag_bag):
+    dag = dag_bag.get_dag(dag_id="opendatalake-import-hgnc")
+    description = dag.params.get_param("version").description
+    assert "Empty on a manual run imports the latest version landed in raw" in description
+
+
+def test_other_source_import_dag_version_stays_required_on_manual_run(dag_bag):
+    dag = dag_bag.get_dag(dag_id="opendatalake-import-clinvar")
+    assert "Required only when triggering this DAG manually" in dag.params.get_param("version").description

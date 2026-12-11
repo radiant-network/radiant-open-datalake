@@ -27,6 +27,9 @@ New versions are discovered and imported automatically.
 | [Human Phenotype Ontology (Genes)](https://hpo.jax.org/) | `hpo_genes_v1` | [v1](spark/doc/release-notes/hpo_genes/v1.md) |
 | [Gene2Phenotype (DDD)](https://www.ebi.ac.uk/gene2phenotype/) | `ddd_v1` | [v1](spark/doc/release-notes/ddd/v1.md) |
 | [Orphanet](https://www.orphadata.com/) | `orphanet_v1` | [v1](spark/doc/release-notes/orphanet/v1.md) |
+| [HGNC](https://www.genenames.org/) (genes) | `hgnc_v1` | [v1](spark/doc/release-notes/hgnc/v1.md) |
+| [HGNC](https://www.genenames.org/) (withdrawn genes) | `hgnc_withdrawn_v1` | [v1](spark/doc/release-notes/hgnc_withdrawn/v1.md) |
+| [HGNC](https://www.genenames.org/) (identifier history) | `hgnc_xref_v1` | [v1](spark/doc/release-notes/hgnc_xref/v1.md) |
 
 ### Manual
 

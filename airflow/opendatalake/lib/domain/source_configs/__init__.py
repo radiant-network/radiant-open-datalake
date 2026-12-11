@@ -7,6 +7,7 @@ from .gnomad import (
     GnomadJointSourceConfig,
     GnomadSVSourceConfig,
 )
+from .hgnc import HgncSourceConfig
 from .hpo import HpoSourceConfig
 from .mondo import MondoSourceConfig
 from .omim import OmimSourceConfig
@@ -23,6 +24,7 @@ __all__ = [
     "GnomadConstraintSourceConfig",
     "GnomadJointSourceConfig",
     "GnomadSVSourceConfig",
+    "HgncSourceConfig",
     "HpoSourceConfig",
     "MondoSourceConfig",
     "OmimSourceConfig",

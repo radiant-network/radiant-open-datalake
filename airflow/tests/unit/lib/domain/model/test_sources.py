@@ -2,7 +2,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from opendatalake.lib.domain.model.config import DownloadConfig, UpdateMode
+from opendatalake.lib.domain.model.config import DownloadConfig, SourceConfig, UpdateMode
 from opendatalake.lib.domain.model.sources import (
     _get_source,
     get_all_source_ids,
@@ -10,6 +10,7 @@ from opendatalake.lib.domain.model.sources import (
     get_display_name,
     get_download_config_at_index,
     get_download_configs,
+    get_history_versions,
     get_import_config,
     get_latest_version,
     get_supported_versions,
@@ -17,6 +18,7 @@ from opendatalake.lib.domain.model.sources import (
     is_auto_update,
     requires_download_url,
     requires_headers_param,
+    tracks_history,
 )
 
 
@@ -90,6 +92,33 @@ def test_ddd_download_config():
 
 def test_ddd_import_config():
     assert get_import_config("ddd").spark_command == "ddd"
+
+
+def test_hgnc_is_auto_source():
+    assert get_update_mode("hgnc") == "auto"
+    assert is_auto_update("hgnc") is True
+    assert requires_download_url("hgnc") is False
+    assert "hgnc" in get_auto_update_source_ids()
+
+
+def test_hgnc_download_configs():
+    complete_set, withdrawn = get_download_configs("hgnc")
+    assert (complete_set.label, withdrawn.label) == ("complete-set", "withdrawn")
+    assert complete_set.name == "hgnc_complete_set.txt"
+    assert complete_set.get_url("2026-12-04") == (
+        "https://storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/tsv/"
+        "hgnc_complete_set_2026-12-04.txt"
+    )
+    # live cumulative file: same URL whatever the version
+    assert withdrawn.name == "withdrawn.txt"
+    assert withdrawn.get_url("2026-12-04") == withdrawn.get_url("2025-05-06")
+    assert withdrawn.get_url("2026-12-04") == (
+        "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt"
+    )
+
+
+def test_hgnc_import_config():
+    assert get_import_config("hgnc").spark_command == "hgnc"
 
 
 def test_topmed_bravo_requires_headers_param():
@@ -263,3 +292,44 @@ def test_1000_genomes_url_follows_the_version():
     root = "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502"
     assert vcf.get_url("20130502") == f"{root}/ALL.wgs.phase3_shapeit2_mvncall_integrated_v5c.20130502.sites.vcf.gz"
     assert tbi.get_url("20130502") == vcf.get_url("20130502") + ".tbi"
+
+
+_HGNC_LIST_VERSIONS = "opendatalake.lib.domain.source_configs.hgnc.HgncSourceConfig.list_versions"
+_HGNC_VERSIONS = ["2021-02-01", "2021-03-01", "2021-04-01", "2021-05-01"]
+
+
+def test_only_hgnc_tracks_history():
+    assert [s for s in get_all_source_ids() if tracks_history(s)] == ["hgnc"]
+
+
+def test_get_history_versions_runs_from_the_source_start_to_the_version_excluded():
+    with patch(_HGNC_LIST_VERSIONS, return_value=_HGNC_VERSIONS):
+        assert get_history_versions("hgnc", before="2021-05-01") == ["2021-03-01", "2021-04-01"]
+
+
+def test_get_history_versions_honours_an_explicit_start():
+    with patch(_HGNC_LIST_VERSIONS, return_value=_HGNC_VERSIONS):
+        assert get_history_versions("hgnc", before="2021-05-01", start="2021-01-01") == _HGNC_VERSIONS[:3]
+        assert get_history_versions("hgnc", before="2021-05-01", start="2021-06-01") == []
+
+
+def test_get_history_versions_rejects_a_source_without_history():
+    with pytest.raises(ValueError, match="keeps no history"):
+        get_history_versions("clinvar", before="20260101")
+
+
+def test_hgnc_keeps_history_of_the_complete_set_only():
+    hgnc = _get_source("hgnc").value
+    assert hgnc.history_start == "2021-03-01"
+    assert [c.name for c in hgnc.download_configs if c.keep_history] == ["hgnc_complete_set.txt"]
+
+
+def test_history_start_needs_a_keep_history_download_config():
+    with pytest.raises(ValueError, match="history_start needs a download config with keep_history"):
+        SourceConfig(
+            short_name="x",
+            display_name="X",
+            website="https://example.org",
+            download_configs=[DownloadConfig(download_url="https://example.org/file.txt")],
+            history_start="2025-01-01",
+        )
