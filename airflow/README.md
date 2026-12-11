@@ -48,7 +48,7 @@ Chain is `discover → download → import`, wired by assets.
 ### Sources that keep their history (HGNC)
 
 A source with `history_start` in `sources.py` keeps every version since that date in raw, because its import
-reads all of them. Each **Download** run, discovered or manual, also lands the `keep_history` files of the versions
+reads all of them up to the version it imports. Each **Download** run, discovered or manual, also lands the `keep_history` files of the versions
 still missing between `history_start` and the version it processes. One import follows, for that version only.
 
 - `version`: the version to import. Empty on a manual run means the latest one: the latest published for

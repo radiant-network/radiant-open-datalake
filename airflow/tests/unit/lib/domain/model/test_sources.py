@@ -295,7 +295,7 @@ def test_1000_genomes_url_follows_the_version():
 
 
 _HGNC_LIST_VERSIONS = "opendatalake.lib.domain.source_configs.hgnc.HgncSourceConfig.list_versions"
-_HGNC_VERSIONS = ["2025-04-01", "2025-05-06", "2025-06-03", "2025-07-01"]
+_HGNC_VERSIONS = ["2021-02-01", "2021-03-01", "2021-04-01", "2021-05-01"]
 
 
 def test_only_hgnc_tracks_history():
@@ -304,13 +304,13 @@ def test_only_hgnc_tracks_history():
 
 def test_get_history_versions_runs_from_the_source_start_to_the_version_excluded():
     with patch(_HGNC_LIST_VERSIONS, return_value=_HGNC_VERSIONS):
-        assert get_history_versions("hgnc", before="2025-07-01") == ["2025-05-06", "2025-06-03"]
+        assert get_history_versions("hgnc", before="2021-05-01") == ["2021-03-01", "2021-04-01"]
 
 
 def test_get_history_versions_honours_an_explicit_start():
     with patch(_HGNC_LIST_VERSIONS, return_value=_HGNC_VERSIONS):
-        assert get_history_versions("hgnc", before="2025-07-01", start="2025-01-01") == _HGNC_VERSIONS[:3]
-        assert get_history_versions("hgnc", before="2025-07-01", start="2025-08-01") == []
+        assert get_history_versions("hgnc", before="2021-05-01", start="2021-01-01") == _HGNC_VERSIONS[:3]
+        assert get_history_versions("hgnc", before="2021-05-01", start="2021-06-01") == []
 
 
 def test_get_history_versions_rejects_a_source_without_history():
@@ -320,7 +320,7 @@ def test_get_history_versions_rejects_a_source_without_history():
 
 def test_hgnc_keeps_history_of_the_complete_set_only():
     hgnc = _get_source("hgnc").value
-    assert hgnc.history_start == "2025-05-06"
+    assert hgnc.history_start == "2021-03-01"
     assert [c.name for c in hgnc.download_configs if c.keep_history] == ["hgnc_complete_set.txt"]
 
 

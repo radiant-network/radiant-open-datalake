@@ -242,8 +242,8 @@ class _Source(Enum):
         ],
         update_mode=UpdateMode.AUTO,
         import_config=ImportConfig(spark_command="hgnc"),
-        # Ids older than the Ensembl release of the VEP cache never reach the platform.
-        history_start="2025-05-06",
+        # The oldest monthly archive: migrated data can carry gene ids older than the VEP cache.
+        history_start="2021-03-01",
     )
 
     SPLICEAI = SpliceAiSourceConfig()

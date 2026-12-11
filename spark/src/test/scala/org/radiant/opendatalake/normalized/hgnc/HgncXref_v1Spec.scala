@@ -67,14 +67,19 @@ class HgncXref_v1Spec extends SparkSpec with CreateDatabasesBeforeAll with Clean
     )
   }
 
-  it should "give the same table whatever the launched version" in {
+  it should "leave out the releases newer than the launched version" in {
     val fromOld = job(version = "2025-05-06")
     val fromCurrent = job()
 
     val a = fromOld.transformSingle(fromOld.extract()).as[NormalizedHgncXref].collect()
     val b = fromCurrent.transformSingle(fromCurrent.extract()).as[NormalizedHgncXref].collect()
 
-    a should contain theSameElementsAs b
+    a should contain theSameElementsAs b.filter(_.first_release == old).map(_.copy(last_release = old))
+    a.map(_.id) should not contain "ENSG00000293560"
+  }
+
+  it should "fail when every release is newer than the launched version" in {
+    intercept[IllegalArgumentException](job(version = "2025-05-05").extract())
   }
 
   "extract" should "fail when a version folder is not a date" in {

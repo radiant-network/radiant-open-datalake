@@ -266,7 +266,7 @@ def test_other_source_download_dag_has_no_history(dag_bag):
 
 
 def _run_download_history(landed_keys, params=None):
-    versions = ["2025-04-01", "2025-05-06", "2025-06-03", "2025-07-01", "2025-08-01"]
+    versions = ["2021-02-01", "2021-03-01", "2021-04-01", "2021-05-01", "2021-06-01"]
     s3 = MagicMock()
     s3.check_for_key.side_effect = lambda key, bucket_name: key in landed_keys
     with (
@@ -274,7 +274,7 @@ def _run_download_history(landed_keys, params=None):
         patch("opendatalake.dags.download_source.S3Downloader") as downloader,
         patch("opendatalake.lib.domain.source_configs.hgnc.HgncSourceConfig.list_versions", return_value=versions),
     ):
-        download_history.function("hgnc", "2025-08-01", params=params)
+        download_history.function("hgnc", "2021-06-01", params=params)
     return [
         (call.kwargs["version"], call.kwargs["s3_prefix"], call.kwargs["download_conf"].name)
         for call in downloader.call_args_list
@@ -282,18 +282,18 @@ def _run_download_history(landed_keys, params=None):
 
 
 def test_download_history_lands_missing_versions_oldest_first():
-    downloads = _run_download_history(landed_keys={"raw/landing/hgnc/2025-06-03/hgnc_complete_set.txt"})
+    downloads = _run_download_history(landed_keys={"raw/landing/hgnc/2021-04-01/hgnc_complete_set.txt"})
     assert downloads == [
-        ("2025-05-06", "raw/landing/hgnc/2025-05-06", "hgnc_complete_set.txt"),
-        ("2025-07-01", "raw/landing/hgnc/2025-07-01", "hgnc_complete_set.txt"),
+        ("2021-03-01", "raw/landing/hgnc/2021-03-01", "hgnc_complete_set.txt"),
+        ("2021-05-01", "raw/landing/hgnc/2021-05-01", "hgnc_complete_set.txt"),
     ]
 
 
 def test_download_history_starts_at_the_history_start_param():
-    downloads = _run_download_history(landed_keys=set(), params={"history_start": "2025-06-15"})
-    assert [version for version, _, _ in downloads] == ["2025-07-01"]
+    downloads = _run_download_history(landed_keys=set(), params={"history_start": "2021-04-15"})
+    assert [version for version, _, _ in downloads] == ["2021-05-01"]
 
 
 def test_download_history_does_nothing_when_all_is_landed():
-    landed = {f"raw/landing/hgnc/{v}/hgnc_complete_set.txt" for v in ("2025-05-06", "2025-06-03", "2025-07-01")}
+    landed = {f"raw/landing/hgnc/{v}/hgnc_complete_set.txt" for v in ("2021-03-01", "2021-04-01", "2021-05-01")}
     assert _run_download_history(landed_keys=landed) == []
