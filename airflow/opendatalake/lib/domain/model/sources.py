@@ -2,6 +2,7 @@ from enum import Enum
 
 from opendatalake.lib.domain.model.config import DownloadConfig, ImportConfig, SourceConfig, UpdateMode
 from opendatalake.lib.domain.source_configs import (
+    ClingenDosageSourceConfig,
     ClinvarRcvSourceConfig,
     ClinvarSourceConfig,
     DBSNPSourceConfig,
@@ -340,6 +341,27 @@ class _Source(Enum):
         ],
         update_mode=UpdateMode.AUTO,
         import_config=ImportConfig(spark_command="orphanet"),
+    )
+
+    # ClinGen regenerates both lists daily and keeps no archive: the version is the date in the gene list header.
+    CLINGEN_DOSAGE = ClingenDosageSourceConfig(
+        short_name="clingen_dosage",
+        display_name="ClinGen Dosage Sensitivity",
+        website="https://search.clinicalgenome.org/kb/gene-dosage",
+        download_configs=[
+            DownloadConfig(
+                download_url="https://ftp.clinicalgenome.org/ClinGen_gene_curation_list_GRCh38.tsv",
+                name="ClinGen_gene_curation_list_GRCh38.tsv",
+                label="gene",
+            ),
+            DownloadConfig(
+                download_url="https://ftp.clinicalgenome.org/ClinGen_region_curation_list_GRCh38.tsv",
+                name="ClinGen_region_curation_list_GRCh38.tsv",
+                label="region",
+            ),
+        ],
+        update_mode=UpdateMode.AUTO,
+        import_config=ImportConfig(spark_command="clingen_dosage"),
     )
 
 

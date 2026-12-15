@@ -7,6 +7,7 @@ def test_dag_loads_without_errors(dag_bag):
 def test_dag_has_expected_tasks(dag_bag):
     dag = dag_bag.get_dag(dag_id="opendatalake-discover-new-source-versions")
     expected_tasks = {
+        "clingen_dosage_check_for_update",
         "clinvar_check_for_update",
         "clinvar_rcv_check_for_update",
         "dbsnp_check_for_update",

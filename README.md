@@ -30,6 +30,8 @@ New versions are discovered and imported automatically.
 | [HGNC](https://www.genenames.org/) (genes) | `hgnc_v1` | [v1](spark/doc/release-notes/hgnc/v1.md) |
 | [HGNC](https://www.genenames.org/) (withdrawn genes) | `hgnc_withdrawn_v1` | [v1](spark/doc/release-notes/hgnc_withdrawn/v1.md) |
 | [HGNC](https://www.genenames.org/) (identifier history) | `hgnc_xref_v1` | [v1](spark/doc/release-notes/hgnc_xref/v1.md) |
+| [ClinGen Dosage Sensitivity](https://search.clinicalgenome.org/kb/gene-dosage) (genes) | `clingen_dosage_gene_v1` | [v1](spark/doc/release-notes/clingen_dosage_gene/v1.md) |
+| [ClinGen Dosage Sensitivity](https://search.clinicalgenome.org/kb/gene-dosage) (regions) | `clingen_dosage_region_v1` | [v1](spark/doc/release-notes/clingen_dosage_region/v1.md) |
 
 ### Manual
 
