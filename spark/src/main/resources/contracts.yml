@@ -107,7 +107,7 @@ sources:
   hpo_terms:
     table_prefix: "hpo_terms"
     contracts:
-      - lineage: "1.0"
+      - lineage: "1.1"
         release_notes: "doc/release-notes/hpo_terms/v1.md"
   mane:
     table_prefix: "mane"

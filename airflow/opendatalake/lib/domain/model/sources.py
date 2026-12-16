@@ -159,6 +159,7 @@ class _Source(Enum):
         import_config=ImportConfig(spark_command="mondo"),
     )
 
+    # The translations repository has no release: the French file is the one on `main` on the download day.
     HPO_TERMS = HpoSourceConfig(
         short_name="hpo_terms",
         display_name="Human Phenotype Ontology (Terms)",
@@ -170,7 +171,13 @@ class _Source(Enum):
                     f"https://github.com/obophenotype/human-phenotype-ontology/releases/download/{version}/hp.obo"
                 ),
                 label=_OBO_LABEL,
-            )
+            ),
+            DownloadConfig(
+                download_url=(
+                    "https://raw.githubusercontent.com/obophenotype/hpo-translations/main/babelon/hp-fr.babelon.tsv"
+                ),
+                label="fr-tsv",
+            ),
         ],
         update_mode=UpdateMode.AUTO,
         import_config=ImportConfig(spark_command="hpo_terms"),

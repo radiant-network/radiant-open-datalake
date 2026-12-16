@@ -2,6 +2,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
+from opendatalake.lib.domain.landed import landed_file_key
 from opendatalake.lib.domain.model.config import DownloadConfig, SourceConfig, UpdateMode
 from opendatalake.lib.domain.model.sources import (
     _get_source,
@@ -119,6 +120,16 @@ def test_hgnc_download_configs():
 
 def test_hgnc_import_config():
     assert get_import_config("hgnc").spark_command == "hgnc"
+
+
+def test_hpo_terms_download_configs():
+    obo, fr = get_download_configs("hpo_terms")
+    assert (obo.label, fr.label) == ("obo", "fr-tsv")
+    # Spark reads the French file at hpo_terms/{{VERSION}}/hp-fr.babelon.tsv
+    assert landed_file_key("hpo_terms", "v2026-12-09", fr) == "raw/landing/hpo_terms/v2026-12-09/hp-fr.babelon.tsv"
+    assert fr.get_url("v2026-12-09") == (
+        "https://raw.githubusercontent.com/obophenotype/hpo-translations/main/babelon/hp-fr.babelon.tsv"
+    )
 
 
 def test_topmed_bravo_requires_headers_param():
