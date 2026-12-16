@@ -74,6 +74,22 @@ def test_orphanet_import_config():
     assert get_import_config("orphanet").spark_command == "orphanet"
 
 
+def test_clingen_dosage_is_auto_source():
+    assert is_auto_update("clingen_dosage") is True
+    assert requires_download_url("clingen_dosage") is False
+    assert get_import_config("clingen_dosage").spark_command == "clingen_dosage"
+
+
+def test_clingen_dosage_download_configs_are_the_two_grch38_lists():
+    gene, region = get_download_configs("clingen_dosage")
+    assert gene.get_url("") == "https://ftp.clinicalgenome.org/ClinGen_gene_curation_list_GRCh38.tsv"
+    assert region.get_url("") == "https://ftp.clinicalgenome.org/ClinGen_region_curation_list_GRCh38.tsv"
+    assert (gene.name, region.name) == (
+        "ClinGen_gene_curation_list_GRCh38.tsv",
+        "ClinGen_region_curation_list_GRCh38.tsv",
+    )
+
+
 def test_ddd_is_auto_source():
     assert get_update_mode("ddd") == "auto"
     assert is_auto_update("ddd") is True

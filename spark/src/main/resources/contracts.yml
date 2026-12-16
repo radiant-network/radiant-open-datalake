@@ -14,6 +14,16 @@ sources:
     contracts:
       - lineage: "1.0"
         release_notes: "doc/release-notes/1000_genomes/v1.md"
+  clingen_dosage_gene:
+    table_prefix: "clingen_dosage_gene"
+    contracts:
+      - lineage: "1.0"
+        release_notes: "doc/release-notes/clingen_dosage_gene/v1.md"
+  clingen_dosage_region:
+    table_prefix: "clingen_dosage_region"
+    contracts:
+      - lineage: "1.0"
+        release_notes: "doc/release-notes/clingen_dosage_region/v1.md"
   clinvar:
     table_prefix: "clinvar"
     contracts:

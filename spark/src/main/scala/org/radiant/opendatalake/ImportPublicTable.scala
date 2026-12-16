@@ -13,6 +13,15 @@ object ImportPublicTable {
   @main
   def annovar_scores(rc: RuntimeETLContext): Unit = AnnovarScores.run(rc)
 
+  /** One ClinGen dosage release feeds two contract tables; each is its own contract source in contracts.yml. */
+  private val ClingenDosageSources = Seq("clingen_dosage_gene", "clingen_dosage_region")
+
+  @main
+  def clingen_dosage(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =
+    ClingenDosageSources.foreach(source =>
+      ContractRunner.run(source, rc, version.value, rawStorage.value, database = Some(database.value), warehouse = Some(warehouse.value))
+    )
+
   @main
   def clinvar(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =
     ContractRunner.run("clinvar", rc, version.value, rawStorage.value, database = Some(database.value), warehouse = Some(warehouse.value))

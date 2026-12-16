@@ -1,3 +1,4 @@
+from .clingen import ClingenDosageSourceConfig
 from .clinvar import ClinvarRcvSourceConfig, ClinvarSourceConfig
 from .dbsnp import DBSNPSourceConfig
 from .ddd import DDDSourceConfig
@@ -16,6 +17,7 @@ from .spliceai import SpliceAiSourceConfig
 from .topmed import TopMedBravoSourceConfig
 
 __all__ = [
+    "ClingenDosageSourceConfig",
     "ClinvarRcvSourceConfig",
     "ClinvarSourceConfig",
     "DBSNPSourceConfig",
