@@ -7,10 +7,15 @@ from typing import Any
 
 from airflow.exceptions import AirflowException
 from airflow.providers.amazon.aws.hooks.logs import AwsLogsHook
-from airflow.providers.amazon.aws.operators.emr import EmrServerlessStartJobOperator
+from airflow.providers.common.compat import sdk as compat_sdk
+from airflow.sdk.log import mask_secret
 from airflow.utils.context import Context
 
 from opendatalake.lib import config
+
+compat_sdk.mask_secret = mask_secret
+
+from airflow.providers.amazon.aws.operators.emr import EmrServerlessStartJobOperator  # noqa: E402
 
 DEFAULT_ENTRY_CLASS = "org.radiant.opendatalake.ImportPublicTable"
 SPARK_CONF_CATALOG_NAME = "opendatalake"
