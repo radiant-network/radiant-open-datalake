@@ -6,7 +6,7 @@ import pytest
 import requests
 import requests_mock
 
-from opendatalake.lib.utils.http import _MSSClampAdapter, get_session, http_get, stream_download_file
+from opendatalake.lib.utils.http import _MSSClampAdapter, get_session, http_get, http_head, stream_download_file
 
 
 @pytest.mark.skipif(not hasattr(socket, "TCP_MAXSEG"), reason="TCP_MAXSEG not available on this platform")
@@ -39,6 +39,17 @@ def test_http_get_successful_response():
         response = http_get(url)
         assert response.status_code == 200
         assert response.text == "hello"
+
+
+def test_http_head_returns_the_response_headers_and_raises_on_error():
+    url = "http://example.com"
+    with requests_mock.Mocker() as m:
+        m.head(url, headers={"Last-Modified": "Wed, 19 Oct 2022 06:39:33 GMT"})
+        assert http_head(url).headers["Last-Modified"] == "Wed, 19 Oct 2022 06:39:33 GMT"
+
+        m.head(url, status_code=404)
+        with pytest.raises(requests.HTTPError):
+            http_head(url)
 
 
 def test_http_get_passes_headers():

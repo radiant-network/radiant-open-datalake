@@ -149,3 +149,8 @@ sources:
     contracts:
       - lineage: "1.0"
         release_notes: "doc/release-notes/topmed_bravo/v1.md"
+  ucsc_simple_repeat:
+    table_prefix: "ucsc_simple_repeat"
+    contracts:
+      - lineage: "1.0"
+        release_notes: "doc/release-notes/ucsc_simple_repeat/v1.md"

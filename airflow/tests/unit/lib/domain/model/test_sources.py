@@ -90,6 +90,18 @@ def test_clingen_dosage_download_configs_are_the_two_grch38_lists():
     )
 
 
+def test_ucsc_simple_repeat_is_auto_source():
+    assert is_auto_update("ucsc_simple_repeat") is True
+    assert requires_download_url("ucsc_simple_repeat") is False
+    assert get_import_config("ucsc_simple_repeat").spark_command == "ucsc_simple_repeat"
+
+
+def test_ucsc_simple_repeat_downloads_the_hg38_dump_under_its_own_name():
+    (download,) = get_download_configs("ucsc_simple_repeat")
+    assert download.get_url("") == "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/simpleRepeat.txt.gz"
+    assert download.name == "simpleRepeat.txt.gz"
+
+
 def test_ddd_is_auto_source():
     assert get_update_mode("ddd") == "auto"
     assert is_auto_update("ddd") is True

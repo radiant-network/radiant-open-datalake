@@ -22,6 +22,18 @@ object RawInput {
   }
 
   /**
+    Same source resolution as [[readVersioned]], but reads the lines as they are, in a `value` column. For a
+    headerless dump whose column count the job checks itself: the CSV reader only checks the columns it parses.
+    */
+  def readVersionedText(datasetId: String, version: String, rawStorage: String)(
+      implicit conf: Configuration,
+      spark: SparkSession
+  ): DataFrame = {
+    val (dataset, overridden) = resolve(datasetId, version, rawStorage)
+    spark.read.text(dataset.location(overridden))
+  }
+
+  /**
     The versions present under the raw storage root, oldest first: every match of the dataset's `{{VERSION}}`
     segment, so a job can read all of them through [[readVersioned]].
     */

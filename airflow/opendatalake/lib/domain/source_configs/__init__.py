@@ -15,6 +15,7 @@ from .omim import OmimSourceConfig
 from .orphanet import OrphanetSourceConfig
 from .spliceai import SpliceAiSourceConfig
 from .topmed import TopMedBravoSourceConfig
+from .ucsc import UcscSimpleRepeatSourceConfig
 
 __all__ = [
     "ClingenDosageSourceConfig",
@@ -33,4 +34,5 @@ __all__ = [
     "OrphanetSourceConfig",
     "SpliceAiSourceConfig",
     "TopMedBravoSourceConfig",
+    "UcscSimpleRepeatSourceConfig",
 ]

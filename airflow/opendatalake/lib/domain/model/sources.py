@@ -18,6 +18,7 @@ from opendatalake.lib.domain.source_configs import (
     OrphanetSourceConfig,
     SpliceAiSourceConfig,
     TopMedBravoSourceConfig,
+    UcscSimpleRepeatSourceConfig,
 )
 
 _VCF_LABEL = "vcf"
@@ -362,6 +363,22 @@ class _Source(Enum):
         ],
         update_mode=UpdateMode.AUTO,
         import_config=ImportConfig(spark_command="clingen_dosage"),
+    )
+
+    # UCSC keeps no dated copy of a database dump: the version is the file's Last-Modified date.
+    UCSC_SIMPLE_REPEAT = UcscSimpleRepeatSourceConfig(
+        short_name="ucsc_simple_repeat",
+        display_name="UCSC Simple Repeats",
+        website="https://genome.ucsc.edu/cgi-bin/hgTrackUi?db=hg38&g=simpleRepeat",
+        download_configs=[
+            DownloadConfig(
+                download_url="https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/simpleRepeat.txt.gz",
+                name="simpleRepeat.txt.gz",
+                label="txt",
+            ),
+        ],
+        update_mode=UpdateMode.AUTO,
+        import_config=ImportConfig(spark_command="ucsc_simple_repeat"),
     )
 
 

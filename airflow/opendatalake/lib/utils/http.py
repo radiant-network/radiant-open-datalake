@@ -125,3 +125,15 @@ def http_get(url: str, headers: Any = None, timeout: Any = _DEFAULT_TIMEOUT) -> 
     response = _SESSION.get(url, headers=headers, timeout=timeout)
     response.raise_for_status()
     return response
+
+
+def http_head(url: str, timeout: Any = _DEFAULT_TIMEOUT) -> requests.Response:
+    """
+    Sends a HEAD request to the specified URL and returns the response object (headers only).
+
+    Raises:
+        requests.HTTPError: If the HTTP request returned an unsuccessful status code.
+    """
+    response = _SESSION.head(url, timeout=timeout, allow_redirects=True)
+    response.raise_for_status()
+    return response
