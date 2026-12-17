@@ -99,6 +99,8 @@ object EtlConfiguration extends App {
       DatasetConf("raw_hpo_gene_set", raw_storage_id, "/hpo/genes_to_phenotype.txt", CSV, OverWrite, readoptions = Map("inferSchema" -> "true", "comment" -> "#", "header" -> "false", "sep" -> "\t", "nullValue" -> "-")),
       DatasetConf("raw_hpo_genes", raw_storage_id, "/hpo_genes/{{VERSION}}/genes_to_phenotype.txt", CSV, OverWrite, readoptions = Map("header" -> "true", "sep" -> "\t", "nullValue" -> "-")),
       DatasetConf("raw_hpo_terms", raw_storage_id, "/hpo_terms/{{VERSION}}/*.obo", BINARY, OverWrite),
+      // The TSV quotes no field: a double quote belongs to the value.
+      DatasetConf("raw_hpo_terms_fr", raw_storage_id, "/hpo_terms/{{VERSION}}/hp-fr.babelon.tsv", CSV, OverWrite, readoptions = Map("header" -> "true", "sep" -> "\t", "quote" -> "")),
       DatasetConf("raw_mondo", raw_storage_id, "/mondo/{{VERSION}}/*.obo", BINARY, OverWrite),
       DatasetConf("raw_refseq_human_genes", raw_storage_id, "/refseq/Homo_sapiens.gene_info.gz", CSV, OverWrite, readoptions = Map("inferSchema" -> "true", "header" -> "true", "sep" -> "\t", "nullValue" -> "-")),
       DatasetConf("raw_refseq_annotation", raw_storage_id, "/refseq/GCF_GRCh38_genomic.gff.gz", GFF, OverWrite),
