@@ -29,6 +29,11 @@ case class Hgnc_v1(rc: RuntimeETLContext, version: String, rawStorage: String, t
       .select("status").distinct().collect().map(_.getString(0)).sorted
     require(unexpectedStatuses.isEmpty, s"raw HGNC complete set holds genes that are not Approved: ${unexpectedStatuses.mkString(", ")}")
 
+    // Consumers key on hgnc_id and would silently keep one row of a duplicate.
+    val duplicatedIds = raw.filter(col("hgnc_id").isNotNull).groupBy("hgnc_id").count().filter(col("count") > 1)
+      .select("hgnc_id").collect().map(_.getString(0)).sorted
+    require(duplicatedIds.isEmpty, s"raw HGNC complete set holds an hgnc_id more than once: ${duplicatedIds.mkString(", ")}")
+
     raw.select(
       col("hgnc_id"),
       col("symbol"),
