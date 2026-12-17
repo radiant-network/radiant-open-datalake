@@ -99,6 +99,16 @@ class Hgnc_v1Spec extends SparkSpec with CreateDatabasesBeforeAll with CleanUpBe
     e.getMessage should include("Entry Withdrawn")
   }
 
+  it should "fail when an hgnc_id occurs more than once" in {
+    val raw = job().extract()(source.id)
+    val duplicated = raw.union(raw.filter($"hgnc_id".isin("HGNC:5", "HGNC:34")))
+
+    val e = intercept[IllegalArgumentException](job().transformSingle(Map(source.id -> duplicated)))
+
+    e.getMessage should include("more than once: HGNC:34, HGNC:5")
+    e.getMessage should not include "HGNC:22"
+  }
+
   it should "fail when a loaded column is missing from the file" in {
     val raw = job().extract()(source.id).drop("mane_select")
 
