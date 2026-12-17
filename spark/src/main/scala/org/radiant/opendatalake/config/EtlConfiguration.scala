@@ -91,6 +91,7 @@ object EtlConfiguration extends App {
       DatasetConf("raw_orphanet_disease_history", raw_storage_id, "/orphanet/{{VERSION}}/en_product9_ages.xml", BINARY, OverWrite),
       DatasetConf("raw_clingen_dosage_gene", raw_storage_id, "/clingen_dosage/{{VERSION}}/ClinGen_gene_curation_list_GRCh38.tsv", BINARY, OverWrite),
       DatasetConf("raw_clingen_dosage_region", raw_storage_id, "/clingen_dosage/{{VERSION}}/ClinGen_region_curation_list_GRCh38.tsv", BINARY, OverWrite),
+      DatasetConf("raw_ucsc_simple_repeat", raw_storage_id, "/ucsc_simple_repeat/{{VERSION}}/simpleRepeat.txt.gz", CSV, OverWrite),
       DatasetConf("raw_cosmic_gene_set", raw_storage_id, "/cosmic/Cosmic_CancerGeneCensus_GRCh38.tsv.gz", CSV, OverWrite, readoptions = Map("header" -> "true", "sep" -> "\t")),
       DatasetConf("raw_cosmic_mutation_set", raw_storage_id, "/cosmic/cmc_export.tsv.gz", CSV, OverWrite, readoptions = Map("header" -> "true", "sep" -> "\t")),
       DatasetConf("raw_ddd_gene_set", raw_storage_id, "/ddd/{{VERSION}}/DDG2P.csv.gz", CSV, OverWrite, readoptions = Map("header" -> "true")),
@@ -156,7 +157,8 @@ object EtlConfiguration extends App {
       DatasetConf("normalized_orphanet_gene_set", iceberg_storage_id, "/normalized/orphanet_gene_set", ICEBERG, OverWrite, partitionby = List(), table = table("orphanet_gene_set")),
       buildNormalizedDatasetConf(database, "topmed_bravo", partitionby = List("chromosome")),
       DatasetConf("normalized_refseq_annotation", iceberg_storage_id, "/normalized/refseq_annotation", ICEBERG, OverWrite, partitionby = List("chromosome"), table = table("refseq_annotation")),
-      buildNormalizedDatasetConf(database, "spliceai", partitionby = List("chromosome"))
+      buildNormalizedDatasetConf(database, "spliceai", partitionby = List("chromosome")),
+      buildNormalizedDatasetConf(database, "ucsc_simple_repeat", repartition = Some(Coalesce()))
     )
   }
 

@@ -124,6 +124,10 @@ object ImportPublicTable {
   def topmed_bravo(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =
     ContractRunner.run("topmed_bravo", rc, version.value, rawStorage.value, database = Some(database.value), warehouse = Some(warehouse.value))
 
+  @main
+  def ucsc_simple_repeat(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =
+    ContractRunner.run("ucsc_simple_repeat", rc, version.value, rawStorage.value, database = Some(database.value), warehouse = Some(warehouse.value))
+
   def main(args: Array[String]): Unit = ParserForMethods(this).runOrThrow(args, allowPositional = true)
 
 }
