@@ -39,7 +39,7 @@ class UcscSimpleRepeat_v1Spec extends SparkSpec with CreateDatabasesBeforeAll wi
   "transform" should "keep one row per line of the dump, in the contract column order" in {
     val j = job()
     j.transformSingle(j.extract()).columns shouldBe Array("chromosome", "start", "end", "period", "copy_number")
-    repeats() should have size 5
+    repeats() should have size 7
   }
 
   it should "remove chr, shift start to 1-based and leave end unchanged" in {
@@ -53,6 +53,10 @@ class UcscSimpleRepeat_v1Spec extends SparkSpec with CreateDatabasesBeforeAll wi
 
   it should "keep two repeats with the same interval and different periods" in {
     repeats().filter(r => r.chromosome == "1" && r.start == 118583164L).map(_.period) should contain theSameElementsAs Seq(8, 14)
+  }
+
+  it should "keep two repeats with the same interval and the same period" in {
+    repeats().filter(r => r.chromosome == "7" && r.start == 62175783L).map(_.period) shouldBe Seq(342, 342)
   }
 
   it should "fail when a line has a missing column" in {
