@@ -93,6 +93,21 @@ class ClingenGeneValidity_v1Spec extends SparkSpec with CreateDatabasesBeforeAll
     e.getMessage should include("Feb 10, 2017")
   }
 
+  it should "fail when the file has no curation" in {
+    val headerOnly = fixture.split("\n").take(6).mkString("", "\n", "\n")
+    val e = intercept[IllegalArgumentException](job().transformSingle(rawOf(headerOnly)))
+
+    e.getMessage should include("has no curation")
+  }
+
+  it should "fail when two rows have the same curation id" in {
+    val lines = fixture.split("\n")
+    val duplicated = (lines :+ lines(6)).mkString("", "\n", "\n")
+    val e = intercept[IllegalArgumentException](job().transformSingle(rawOf(duplicated)))
+
+    e.getMessage should include("curation id is not unique: CGGV:assertion_92de3832")
+  }
+
   private val tableName: String = destination.table.map(_.fullName).get
   private def onBranch(branch: String) = spark.read.option("branch", branch).table(tableName).as[ClingenGeneValidity]
 

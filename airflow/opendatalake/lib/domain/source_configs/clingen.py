@@ -100,7 +100,9 @@ def _variation_ids(caids: list[str], answer) -> dict[str, int]:
             unlinked += 1
             continue
         linked[caid] = int(variations[0]["variationId"])
-    logging.info(
+    # No link at all is possible, but rare enough to stand out: those rows are dropped by the import.
+    logging.log(
+        logging.WARNING if caids and not linked else logging.INFO,
         "Allele Registry: %d of %d ids linked to a ClinVar variation, %d without a link, %d in error",
         len(linked),
         len(caids),

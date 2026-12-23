@@ -150,3 +150,12 @@ def test_fails_when_the_export_lacks_a_column():
     export = _EXPORT.replace("Allele Registry Id", "CAid", 1)
     with pytest.raises(ValueError, match="lacks a column"):
         _run(export=export)
+
+
+def test_warns_without_failing_when_no_id_is_linked(caplog):
+    answer = [_allele(caid) for caid in _SENT]
+    with caplog.at_level("INFO"):
+        s3, _ = _run(answer=answer)
+
+    assert _landed(s3) == "caid\tvariation_id\n"
+    assert [r.levelname for r in caplog.records if "Allele Registry" in r.getMessage()] == ["WARNING"]

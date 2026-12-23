@@ -50,13 +50,15 @@ case class ClingenGeneValidity_v1(rc: RuntimeETLContext, version: String, rawSto
     ClingenRaw.requireHeader(rows.lift(separator + 1).getOrElse(Seq.empty), columns, name)
     val cells = rows.drop(separator + 2).filterNot(isSeparator)
     ClingenRaw.requireCells(cells, columns.length, name)
+    ClingenRaw.requireRows(cells, "curation", name)
     def cell(row: Seq[String], column: String): String = row(columns.indexOf(column))
 
+    ClingenRaw.requireUnique(cells.map(row => curationId(cell(row, "ONLINE REPORT"))), "curation id", name)
     log.info(s"ClinGen $name: ${cells.length} curations")
     cells.map { row =>
       val report = cell(row, "ONLINE REPORT")
       ClingenGeneValidity(
-        curation_id = report.split("/").last,
+        curation_id = curationId(report),
         symbol = cell(row, "GENE SYMBOL"),
         hgnc_id = cell(row, "GENE ID (HGNC)"),
         disease_label = cell(row, "DISEASE LABEL"),
@@ -70,6 +72,8 @@ case class ClingenGeneValidity_v1(rc: RuntimeETLContext, version: String, rawSto
       )
     }.toDF()
   }
+
+  private def curationId(report: String): String = report.split("/").last
 
   private def parse(text: String): Seq[Seq[String]] = {
     val settings = new CsvParserSettings()

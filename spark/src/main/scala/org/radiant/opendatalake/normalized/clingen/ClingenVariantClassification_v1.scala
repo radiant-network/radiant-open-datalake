@@ -59,6 +59,7 @@ case class ClingenVariantClassification_v1(rc: RuntimeETLContext, version: Strin
                                currentRunValue: LocalDateTime = LocalDateTime.now()): DataFrame = {
     val registry = variationIdsByCaid(ClingenRaw.text(data(raw_clingen_allele_registry_clinvar.id), registryName))
     val cells = table(ClingenRaw.text(data(raw_clingen_erepo.id), name), columns, name)
+    ClingenRaw.requireRows(cells, "classification", name)
     def cell(row: Seq[String], column: String): String = row(columns.indexOf(column))
     def present(value: String): Option[String] = Option(value).filter(v => v.nonEmpty && v != Missing)
     def list(value: String): Seq[String] = if (value.isEmpty) Seq.empty else value.split(Separator).toSeq
@@ -72,6 +73,8 @@ case class ClingenVariantClassification_v1(rc: RuntimeETLContext, version: Strin
       (row, caid, variationId)
     }
     val (kept, dropped) = withVariationId.partition(_._3.isDefined)
+    ClingenRaw.requireRows(kept, "classification with a Variation ID", name)
+    ClingenRaw.requireUnique(kept.map { case (row, _, _) => cell(row, "Uuid") }, "Uuid", name)
     val fromRegistry = kept.count { case (row, _, _) => present(cell(row, "ClinVar Variation Id")).isEmpty }
     log.info(s"ClinGen $name: ${kept.length} classifications kept, $fromRegistry of them with the Variation ID of the " +
       s"Allele Registry, ${dropped.length} dropped without a Variation ID")

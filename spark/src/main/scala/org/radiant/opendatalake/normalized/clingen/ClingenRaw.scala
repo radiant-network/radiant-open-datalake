@@ -28,6 +28,17 @@ object ClingenRaw {
     require(malformed.isEmpty, s"ClinGen $name row ${malformed.map(_.mkString("[", ", ", "]")).orNull} does not have $expected cells")
   }
 
+  /** An empty file would publish an empty version, which the ETL would then load over the previous one. */
+  def requireRows(rows: Seq[_], what: String, name: String): Unit =
+    require(rows.nonEmpty, s"ClinGen $name file has no $what")
+
+  /** The ids become a primary key downstream, where a duplicate would silently overwrite a row. */
+  def requireUnique(ids: Seq[String], column: String, name: String): Unit = {
+    require(!ids.exists(_.isEmpty), s"ClinGen $name has a row with an empty $column")
+    val duplicates = ids.groupBy(identity).collect { case (id, occurrences) if occurrences.length > 1 => id }
+    require(duplicates.isEmpty, s"ClinGen $name $column is not unique: ${duplicates.toSeq.sorted.mkString(", ")}")
+  }
+
   private val IsoDate = "(\\d{4}-\\d{2}-\\d{2}).*".r
 
   /** The date part of a `YYYY-MM-DD` date or of an ISO timestamp starting with one. */

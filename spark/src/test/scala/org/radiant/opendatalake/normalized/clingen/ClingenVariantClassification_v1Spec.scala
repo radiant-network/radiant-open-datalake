@@ -134,6 +134,21 @@ class ClingenVariantClassification_v1Spec extends SparkSpec with CreateDatabases
     e.getMessage should include("'yes'")
   }
 
+  it should "fail when the export has no classification" in {
+    val headerOnly = exportFixture.split("\n").head + "\n"
+    val e = intercept[IllegalArgumentException](job().transformSingle(rawOf(exportContent = headerOnly)))
+
+    e.getMessage should include("has no classification")
+  }
+
+  it should "fail when two classifications have the same Uuid" in {
+    val lines = exportFixture.split("\n")
+    val duplicated = (lines :+ lines(1)).mkString("", "\n", "\n")
+    val e = intercept[IllegalArgumentException](job().transformSingle(rawOf(exportContent = duplicated)))
+
+    e.getMessage should include("Uuid is not unique: 89f04437-ed5d-4735-8c4a-a9b1d91d10ea")
+  }
+
   private val tableName: String = destination.table.map(_.fullName).get
   private def onBranch(branch: String) = spark.read.option("branch", branch).table(tableName).as[ClingenVariantClassification]
 
