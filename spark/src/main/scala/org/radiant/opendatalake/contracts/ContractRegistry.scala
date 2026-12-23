@@ -3,7 +3,7 @@ package org.radiant.opendatalake.contracts
 import bio.ferlab.datalake.commons.config.SimpleConfiguration
 import bio.ferlab.datalake.spark3.etl.v4.ETL
 import org.radiant.opendatalake.config.Contract
-import org.radiant.opendatalake.normalized.{ClinvarRcv_v1, Clinvar_v1, DBNSFP_v1, DBSNP_v1, DDD_v1, HpoGenes_v1, HpoTerms_v1, Mane_v1, Mondo_v1, OneThousandGenomes_v1, SpliceAi_v1, TopMed_v1, UcscSimpleRepeat_v1}
+import org.radiant.opendatalake.normalized.{ClinvarMissense_v1, ClinvarRcv_v1, Clinvar_v1, DBNSFP_v1, DBSNP_v1, DDD_v1, HpoGenes_v1, HpoTerms_v1, Mane_v1, Mondo_v1, OneThousandGenomes_v1, SpliceAi_v1, TopMed_v1, UcscSimpleRepeat_v1}
 import org.radiant.opendatalake.normalized.clingen.{ClingenDosageGene_v1, ClingenDosageRegion_v1}
 import org.radiant.opendatalake.normalized.ensembl.{EnsemblCds_v1, EnsemblExonByGene_v1, EnsemblExon_v1, EnsemblGene_v1, EnsemblTranscript_v1}
 import org.radiant.opendatalake.normalized.gnomad.{GnomadCNV_v1, GnomadConstraint_v1, GnomadJoint_v1, GnomadSV_v1}
@@ -23,6 +23,7 @@ object ContractRegistry {
     ("clingen_dosage_gene", 1) -> (args => ClingenDosageGene_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
     ("clingen_dosage_region", 1) -> (args => ClingenDosageRegion_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
     ("clinvar", 1) -> (args => Clinvar_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
+    ("clinvar_missense", 1) -> (args => ClinvarMissense_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
     ("clinvar_rcv", 1) -> (args => ClinvarRcv_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
     ("dbnsfp", 1) -> (args => DBNSFP_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
     ("dbsnp", 1) -> (args => DBSNP_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),

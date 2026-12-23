@@ -40,7 +40,13 @@ def test_manual_source_download_dag_is_trigger_only(dag_bag):
 
 def test_dag_has_expected_tasks(dag_bag):
     dag = dag_bag.get_dag(dag_id="opendatalake-download-clinvar")
-    expected_tasks = ["get_version", "get_prefix", "download_files.1_local_upload_vcf", "finalize_download"]
+    expected_tasks = [
+        "get_version",
+        "get_prefix",
+        "download_files.1_local_upload_vcf",
+        "download_files.2_local_upload_hgvs",
+        "finalize_download",
+    ]
     assert expected_tasks == dag.task_ids
 
 
