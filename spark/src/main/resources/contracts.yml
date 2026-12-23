@@ -24,6 +24,16 @@ sources:
     contracts:
       - lineage: "1.0"
         release_notes: "doc/release-notes/clingen_dosage_region/v1.md"
+  clingen_gene_validity:
+    table_prefix: "clingen_gene_validity"
+    contracts:
+      - lineage: "1.0"
+        release_notes: "doc/release-notes/clingen_gene_validity/v1.md"
+  clingen_variant_classification:
+    table_prefix: "clingen_variant_classification"
+    contracts:
+      - lineage: "1.0"
+        release_notes: "doc/release-notes/clingen_variant_classification/v1.md"
   clinvar:
     table_prefix: "clinvar"
     contracts:
