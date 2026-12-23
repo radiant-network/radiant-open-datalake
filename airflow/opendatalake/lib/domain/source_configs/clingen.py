@@ -88,7 +88,8 @@ def _variation_ids(caids: list[str], answer) -> dict[str, int]:
         raise ValueError(f"The Allele Registry answered {length} elements for {len(caids)} ids sent")
     linked, errors, unlinked = {}, 0, 0
     for caid, element in zip(caids, answer, strict=True):
-        if "errorType" in element:
+        # The registry answers some ids it cannot resolve with a blank node (`_:CA`) rather than an errorType.
+        if "errorType" in element or element.get("@id", "").startswith("_:"):
             errors += 1
             continue
         answered = element.get("@id", "").rsplit("/", 1)[-1]

@@ -50,13 +50,14 @@ _EXPORT = (
             _row("-", "CA16020846"),
             _row("-", "CA404"),
             _row("-", "CA777"),
+            _row("-", "CA031062"),
             _row("123", "-"),
             _row("-", "-"),
         ]
     )
     + "\n"
 )
-_SENT = ["CA16020846", "CA999", "CA404", "CA777"]
+_SENT = ["CA16020846", "CA999", "CA404", "CA777", "CA031062"]
 
 
 def _allele(caid: str, *variation_ids: int) -> dict:
@@ -72,6 +73,7 @@ _ANSWER = [
     _allele("CA999"),
     {"errorType": "NotFound", "description": "Allele not found", "inputLine": "CA404"},
     _allele("CA777", 42),
+    {"@id": "_:CA"},
 ]
 
 
@@ -124,7 +126,7 @@ def test_fails_on_a_status_other_than_200(status_code):
 
 @pytest.mark.parametrize("answer", [_ANSWER[:-1], [*_ANSWER, _allele("CA1")], {"errorType": "BadRequest"}])
 def test_fails_when_the_answer_has_not_one_element_per_id_sent(answer):
-    with pytest.raises(ValueError, match="elements for 4 ids sent"):
+    with pytest.raises(ValueError, match="elements for 5 ids sent"):
         _run(answer=answer)
 
 

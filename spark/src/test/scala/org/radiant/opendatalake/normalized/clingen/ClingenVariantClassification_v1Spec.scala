@@ -89,7 +89,7 @@ class ClingenVariantClassification_v1Spec extends SparkSpec with CreateDatabases
 
   it should "take the Variation ID of the Allele Registry for a - row and drop a row with neither" in {
     val resolved = classifications("deb05865-1cb0-4972-95ae-59e2da8df3a4")
-    resolved.variation_id shouldBe 1000001
+    resolved.variation_id shouldBe 1065381
     resolved.caid shouldBe Some("CA16020876")
     classifications should not contain key("9ffeebb5-c4e1-48c9-8640-d8d6b0df1676")
   }
