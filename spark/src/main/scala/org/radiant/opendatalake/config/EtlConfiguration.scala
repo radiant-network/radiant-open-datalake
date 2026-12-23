@@ -76,6 +76,7 @@ object EtlConfiguration extends App {
     List(
       //raw
       DatasetConf("raw_clinvar", raw_storage_id, "/clinvar/{{VERSION}}/*.vcf.gz", VCF, OverWrite, readoptions = Map("flattenInfoFields" -> "true")),
+      DatasetConf("raw_clinvar_hgvs", raw_storage_id, "/clinvar/{{VERSION}}/hgvs4variation.txt.gz", CSV, OverWrite),
       DatasetConf("raw_clinvar_rcv", raw_storage_id, "/clinvar_rcv/{{VERSION}}/ClinVarRCVRelease_*.xml*", XML, OverWrite, readoptions = Map("rowTag" -> "ClinVarSet", "attributePrefix" -> "_", "valueTag" -> "_VALUE")),
       DatasetConf("raw_dbsnp", raw_storage_id, "/dbsnp/{{VERSION}}/*.gz", VCF, OverWrite, readoptions = Map("flattenInfoFields" -> "true")),
       DatasetConf("raw_gnomad_joint", raw_storage_id, "/gnomad_joint/{{VERSION}}/*.vcf.bgz",  VCF, OverWrite, readoptions = Map("flattenInfoFields" -> "true")),
@@ -120,6 +121,7 @@ object EtlConfiguration extends App {
       buildNormalizedDatasetConf(database, "clingen_dosage_gene", repartition = Some(Coalesce())),
       buildNormalizedDatasetConf(database, "clingen_dosage_region", repartition = Some(Coalesce())),
       buildNormalizedDatasetConf(database, "clinvar", repartition = Some(Coalesce())),
+      buildNormalizedDatasetConf(database, "clinvar_missense", repartition = Some(Coalesce())),
       buildNormalizedDatasetConf(
         database,
         "clinvar_rcv",

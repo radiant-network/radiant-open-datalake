@@ -231,6 +231,12 @@ def test_get_download_configs_with_string_lowercase():
     assert configs[0].download_url == "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz"
 
 
+def test_clinvar_downloads_hgvs4variation_with_the_vcf():
+    _, hgvs = get_download_configs("clinvar")
+    assert hgvs.get_url("20261215") == ("https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/hgvs4variation.txt.gz")
+    assert hgvs.md5_present is True
+
+
 def test_get_download_configs_with_string_uppercase():
     configs = get_download_configs("CLINVAR")
     assert isinstance(configs, list)
@@ -295,9 +301,9 @@ def test_get_download_config_at_index_valid():
 
 
 def test_get_download_config_at_index_invalid():
-    # Assuming 'clinvar' is a valid source and has only one config (index 0)
+    # Assuming 'clinvar' is a valid source and has two configs (indexes 0 and 1)
     with pytest.raises(IndexError) as exc:
-        get_download_config_at_index("clinvar", 1)
+        get_download_config_at_index("clinvar", 2)
     assert "invalid for 'clinvar'" in str(exc.value)
 
     with pytest.raises(IndexError) as exc:
