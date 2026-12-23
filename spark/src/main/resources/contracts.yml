@@ -39,6 +39,11 @@ sources:
     contracts:
       - lineage: "1.0"
         release_notes: "doc/release-notes/clinvar/v1.md"
+  clinvar_missense:
+    table_prefix: "clinvar_missense"
+    contracts:
+      - lineage: "1.0"
+        release_notes: "doc/release-notes/clinvar_missense/v1.md"
   clinvar_rcv:
     table_prefix: "clinvar_rcv"
     contracts:

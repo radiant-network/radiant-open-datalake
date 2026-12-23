@@ -74,6 +74,7 @@ class _Source(Enum):
         import_config=ImportConfig(spark_command="1000genomes"),
         supported_versions=("20130502",),
     )
+    # The version is read from the VCF. hgvs4variation is weekly and not archived: it is always the current file.
     CLINVAR = ClinvarSourceConfig(
         short_name="clinvar",
         display_name="NCBI Clinvar",
@@ -83,7 +84,12 @@ class _Source(Enum):
                 download_url="https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz",
                 md5_present=True,
                 label=_VCF_LABEL,
-            )
+            ),
+            DownloadConfig(
+                download_url="https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/hgvs4variation.txt.gz",
+                md5_present=True,
+                label="hgvs",
+            ),
         ],
         update_mode=UpdateMode.AUTO,
         import_config=ImportConfig(spark_command="clinvar"),
