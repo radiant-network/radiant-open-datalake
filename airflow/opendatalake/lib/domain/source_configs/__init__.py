@@ -1,4 +1,8 @@
-from .clingen import ClingenDosageSourceConfig
+from .clingen import (
+    ClingenDosageSourceConfig,
+    ClingenErepoSourceConfig,
+    ClingenGeneValiditySourceConfig,
+)
 from .clinvar import ClinvarRcvSourceConfig, ClinvarSourceConfig
 from .dbsnp import DBSNPSourceConfig
 from .ddd import DDDSourceConfig
@@ -19,6 +23,8 @@ from .ucsc import UcscSimpleRepeatSourceConfig
 
 __all__ = [
     "ClingenDosageSourceConfig",
+    "ClingenErepoSourceConfig",
+    "ClingenGeneValiditySourceConfig",
     "ClinvarRcvSourceConfig",
     "ClinvarSourceConfig",
     "DBSNPSourceConfig",

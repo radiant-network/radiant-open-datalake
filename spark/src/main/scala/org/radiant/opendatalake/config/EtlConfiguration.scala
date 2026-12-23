@@ -91,6 +91,9 @@ object EtlConfiguration extends App {
       DatasetConf("raw_orphanet_disease_history", raw_storage_id, "/orphanet/{{VERSION}}/en_product9_ages.xml", BINARY, OverWrite),
       DatasetConf("raw_clingen_dosage_gene", raw_storage_id, "/clingen_dosage/{{VERSION}}/ClinGen_gene_curation_list_GRCh38.tsv", BINARY, OverWrite),
       DatasetConf("raw_clingen_dosage_region", raw_storage_id, "/clingen_dosage/{{VERSION}}/ClinGen_region_curation_list_GRCh38.tsv", BINARY, OverWrite),
+      DatasetConf("raw_clingen_gene_validity", raw_storage_id, "/clingen_gene_validity/{{VERSION}}/gene-validity.csv", BINARY, OverWrite),
+      DatasetConf("raw_clingen_erepo", raw_storage_id, "/clingen_erepo/{{VERSION}}/erepo.tsv", BINARY, OverWrite),
+      DatasetConf("raw_clingen_allele_registry_clinvar", raw_storage_id, "/clingen_erepo/{{VERSION}}/allele_registry_clinvar.tsv", BINARY, OverWrite),
       DatasetConf("raw_ucsc_simple_repeat", raw_storage_id, "/ucsc_simple_repeat/{{VERSION}}/simpleRepeat.txt.gz", CSV, OverWrite),
       DatasetConf("raw_cosmic_gene_set", raw_storage_id, "/cosmic/Cosmic_CancerGeneCensus_GRCh38.tsv.gz", CSV, OverWrite, readoptions = Map("header" -> "true", "sep" -> "\t")),
       DatasetConf("raw_cosmic_mutation_set", raw_storage_id, "/cosmic/cmc_export.tsv.gz", CSV, OverWrite, readoptions = Map("header" -> "true", "sep" -> "\t")),
@@ -119,6 +122,8 @@ object EtlConfiguration extends App {
       DatasetConf("normalized_cancer_hotspots", iceberg_storage_id, "/normalized/cancer_hotspots", ICEBERG, OverWrite, partitionby = List(), table = table("cancer_hotspots")),
       buildNormalizedDatasetConf(database, "clingen_dosage_gene", repartition = Some(Coalesce())),
       buildNormalizedDatasetConf(database, "clingen_dosage_region", repartition = Some(Coalesce())),
+      buildNormalizedDatasetConf(database, "clingen_gene_validity", repartition = Some(Coalesce())),
+      buildNormalizedDatasetConf(database, "clingen_variant_classification", repartition = Some(Coalesce())),
       buildNormalizedDatasetConf(database, "clinvar", repartition = Some(Coalesce())),
       buildNormalizedDatasetConf(
         database,

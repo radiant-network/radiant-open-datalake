@@ -1,8 +1,12 @@
+from collections.abc import Callable
 from enum import Enum
+from typing import TYPE_CHECKING
 
 from opendatalake.lib.domain.model.config import DownloadConfig, ImportConfig, SourceConfig, UpdateMode
 from opendatalake.lib.domain.source_configs import (
     ClingenDosageSourceConfig,
+    ClingenErepoSourceConfig,
+    ClingenGeneValiditySourceConfig,
     ClinvarRcvSourceConfig,
     ClinvarSourceConfig,
     DBSNPSourceConfig,
@@ -20,6 +24,10 @@ from opendatalake.lib.domain.source_configs import (
     TopMedBravoSourceConfig,
     UcscSimpleRepeatSourceConfig,
 )
+from opendatalake.lib.domain.source_configs.clingen import EREPO_FILE, land_allele_registry_clinvar
+
+if TYPE_CHECKING:
+    from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 
 _VCF_LABEL = "vcf"
 _TBI_LABEL = "tbi"
@@ -372,6 +380,42 @@ class _Source(Enum):
         import_config=ImportConfig(spark_command="clingen_dosage"),
     )
 
+    # The file is generated on each request: the version is the date on its FILE CREATED line.
+    CLINGEN_GENE_VALIDITY = ClingenGeneValiditySourceConfig(
+        short_name="clingen_gene_validity",
+        display_name="ClinGen Gene-Disease Validity",
+        website="https://search.clinicalgenome.org/kb/gene-validity",
+        download_configs=[
+            DownloadConfig(
+                download_url="https://search.clinicalgenome.org/kb/gene-validity/download",
+                name="gene-validity.csv",
+                label=_CSV_LABEL,
+            ),
+        ],
+        update_mode=UpdateMode.AUTO,
+        import_config=ImportConfig(spark_command="clingen_gene_validity"),
+    )
+
+    # The export carries no version: the version is the discovery date. The rows without a ClinVar Variation ID get
+    # one from the ClinGen Allele Registry, landed beside the export.
+    CLINGEN_EREPO = ClingenErepoSourceConfig(
+        short_name="clingen_erepo",
+        display_name="ClinGen Evidence Repository",
+        website="https://erepo.clinicalgenome.org/evrepo/",
+        download_configs=[
+            DownloadConfig(
+                download_url=(
+                    "https://erepo.clinicalgenome.org/evrepo/api/classifications/all?matchMode=exact&format=tabbed"
+                ),
+                name=EREPO_FILE,
+                label=_TSV_LABEL,
+            ),
+        ],
+        update_mode=UpdateMode.AUTO,
+        import_config=ImportConfig(spark_command="clingen_erepo"),
+        post_download=land_allele_registry_clinvar,
+    )
+
     # UCSC keeps no dated copy of a database dump: the version is the file's Last-Modified date.
     UCSC_SIMPLE_REPEAT = UcscSimpleRepeatSourceConfig(
         short_name="ucsc_simple_repeat",
@@ -470,6 +514,11 @@ def get_history_versions(source: str, before: str, start: str | None = None) -> 
         raise ValueError(f"Source '{source}' keeps no history; declare history_start in sources.py.")
     first = start or config.history_start
     return [v for v in config.list_versions() if first <= v < before]
+
+
+def get_post_download(source: str) -> "Callable[[S3Hook, str, str], None] | None":
+    """The step that lands files derived from a version's landed files, before its download is finalized."""
+    return _get_source(source).value.post_download
 
 
 def get_supported_versions(source: str) -> tuple[str, ...] | None:

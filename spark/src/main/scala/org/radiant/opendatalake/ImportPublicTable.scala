@@ -22,6 +22,15 @@ object ImportPublicTable {
       ContractRunner.run(source, rc, version.value, rawStorage.value, database = Some(database.value), warehouse = Some(warehouse.value))
     )
 
+  /** The Evidence Repository export feeds the clingen_variant_classification contract. */
+  @main
+  def clingen_erepo(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =
+    ContractRunner.run("clingen_variant_classification", rc, version.value, rawStorage.value, database = Some(database.value), warehouse = Some(warehouse.value))
+
+  @main
+  def clingen_gene_validity(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =
+    ContractRunner.run("clingen_gene_validity", rc, version.value, rawStorage.value, database = Some(database.value), warehouse = Some(warehouse.value))
+
   @main
   def clinvar(rc: RuntimeETLContext, version: Version, rawStorage: RawStorage, database: Database, warehouse: Warehouse): Unit =
     ContractRunner.run("clinvar", rc, version.value, rawStorage.value, database = Some(database.value), warehouse = Some(warehouse.value))

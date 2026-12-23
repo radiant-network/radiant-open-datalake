@@ -32,6 +32,8 @@ New versions are discovered and imported automatically.
 | [HGNC](https://www.genenames.org/) (identifier history) | `hgnc_xref_v1` | [v1](spark/doc/release-notes/hgnc_xref/v1.md) |
 | [ClinGen Dosage Sensitivity](https://search.clinicalgenome.org/kb/gene-dosage) (genes) | `clingen_dosage_gene_v1` | [v1](spark/doc/release-notes/clingen_dosage_gene/v1.md) |
 | [ClinGen Dosage Sensitivity](https://search.clinicalgenome.org/kb/gene-dosage) (regions) | `clingen_dosage_region_v1` | [v1](spark/doc/release-notes/clingen_dosage_region/v1.md) |
+| [ClinGen Gene-Disease Validity](https://search.clinicalgenome.org/kb/gene-validity) | `clingen_gene_validity_v1` | [v1](spark/doc/release-notes/clingen_gene_validity/v1.md) |
+| [ClinGen Evidence Repository](https://erepo.clinicalgenome.org/evrepo/) (variant classifications) | `clingen_variant_classification_v1` | [v1](spark/doc/release-notes/clingen_variant_classification/v1.md) |
 | [UCSC Simple Repeats](https://genome.ucsc.edu/cgi-bin/hgTrackUi?db=hg38&g=simpleRepeat) | `ucsc_simple_repeat_v1` | [v1](spark/doc/release-notes/ucsc_simple_repeat/v1.md) |
 
 ### Manual
