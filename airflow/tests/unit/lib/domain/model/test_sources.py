@@ -14,6 +14,7 @@ from opendatalake.lib.domain.model.sources import (
     get_history_versions,
     get_import_config,
     get_latest_version,
+    get_post_download,
     get_supported_versions,
     get_update_mode,
     is_auto_update,
@@ -21,6 +22,7 @@ from opendatalake.lib.domain.model.sources import (
     requires_headers_param,
     tracks_history,
 )
+from opendatalake.lib.domain.source_configs.clingen import land_allele_registry_clinvar
 
 
 def test_dbnsfp_is_manual_url_source():
@@ -89,6 +91,38 @@ def test_clingen_dosage_download_configs_are_the_two_grch38_lists():
         "ClinGen_gene_curation_list_GRCh38.tsv",
         "ClinGen_region_curation_list_GRCh38.tsv",
     )
+
+
+def test_clingen_gene_validity_is_auto_source():
+    assert is_auto_update("clingen_gene_validity") is True
+    assert requires_download_url("clingen_gene_validity") is False
+    assert get_import_config("clingen_gene_validity").spark_command == "clingen_gene_validity"
+    assert get_post_download("clingen_gene_validity") is None
+
+
+def test_clingen_gene_validity_downloads_the_csv_under_its_own_name():
+    (download,) = get_download_configs("clingen_gene_validity")
+    assert download.get_url("") == "https://search.clinicalgenome.org/kb/gene-validity/download"
+    assert download.name == "gene-validity.csv"
+
+
+def test_clingen_erepo_is_auto_source_with_the_allele_registry_step():
+    assert is_auto_update("clingen_erepo") is True
+    assert requires_download_url("clingen_erepo") is False
+    assert get_import_config("clingen_erepo").spark_command == "clingen_erepo"
+    assert get_post_download("clingen_erepo") is land_allele_registry_clinvar
+
+
+def test_clingen_erepo_downloads_the_tabbed_export_under_its_own_name():
+    (download,) = get_download_configs("clingen_erepo")
+    assert download.get_url("") == (
+        "https://erepo.clinicalgenome.org/evrepo/api/classifications/all?matchMode=exact&format=tabbed"
+    )
+    assert download.name == "erepo.tsv"
+
+
+def test_other_sources_have_no_post_download_step():
+    assert get_post_download("clinvar") is None
 
 
 def test_ucsc_simple_repeat_is_auto_source():

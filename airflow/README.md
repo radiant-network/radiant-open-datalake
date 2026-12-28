@@ -56,6 +56,14 @@ still missing between `history_start` and the version it processes. One import f
   again with no version afterwards.
 - `history_start`: optional, replaces the start date of the source for that run.
 
+### Sources with a post-download step (ClinGen Evidence Repository)
+
+A source with `post_download` in `sources.py` runs that step in the worker once its files have landed, before
+the download is finalized. The step lands files derived from the landed ones in the same version folder; its
+failure fails the download, so the version is not imported. `clingen_erepo` uses it to land
+`allele_registry_clinvar.tsv`: the ClinVar Variation ID that the ClinGen Allele Registry gives for each export
+row that has none, from one bulk query.
+
 ### Manual URL-based sources (dbNSFP)
 
 `dbnsfp` is a MANUAL source whose archive URL is not derivable from a version, so the triggerer

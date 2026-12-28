@@ -1,6 +1,10 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 
 
 @dataclass(frozen=True)
@@ -98,6 +102,9 @@ class SourceConfig:
     # Oldest version to keep in raw. When set, each download also lands the versions missing since then,
     # which needs `list_versions` and at least one `keep_history` download config.
     history_start: str | None = None
+    # Run once every file of a version has landed, before the download is finalized: called with the S3 hook, the
+    # bucket and the version's prefix, it lands files derived from the landed ones. Its failure fails the download.
+    post_download: "Callable[[S3Hook, str, str], None] | None" = None
 
     def __post_init__(self):
         if self.supported_versions is not None and not self.supported_versions:

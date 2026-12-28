@@ -19,6 +19,7 @@ from opendatalake.lib.domain.model.sources import (
     get_download_configs,
     get_history_versions,
     get_latest_version,
+    get_post_download,
     get_supported_versions,
     get_update_mode,
     is_auto_update,
@@ -78,6 +79,12 @@ def download_history(source: str, version: str, params: dict | None = None):
                 continue
             logging.info("Version %s of source %s is missing from raw, downloading it", past_version, source)
             S3Downloader(s3_prefix=prefix, version=past_version, download_conf=download_conf, s3=s3).direct_upload()
+
+
+@task(pool=config.DIRECT_UPLOAD_TASKS_POOL, task_display_name="[PyOp] Post Download")
+def post_download(source: str, prefix: str):
+    """Runs the source's post-download step on the version folder, once its files have landed."""
+    get_post_download(source)(S3Hook(config.s3_conn_id), config.raw_datalake_bucket, prefix)
 
 
 def upload_via_local_copy(
@@ -250,9 +257,11 @@ def _make_download_source_dag(source_id: str):
             default_version=default_version,
         )
         prefix = get_prefix(version)
-        download_tasks = download_files(prefix, version)
+        landed = download_files(prefix, version)
+        if get_post_download(source_id):
+            landed = landed >> post_download(source_id, prefix)
         finalize_download_task = finalize_download(version, prefix)
-        download_tasks >> finalize_download_task
+        landed >> finalize_download_task
         if keeps_history:
             download_history(source_id, version) >> finalize_download_task
 

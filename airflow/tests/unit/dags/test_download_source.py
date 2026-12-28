@@ -11,8 +11,10 @@ from opendatalake.dags.download_source import (
     _parse_headers_param,
     direct_upload,
     download_history,
+    post_download,
     stream_unzip_download,
 )
+from opendatalake.lib import config
 
 
 def test_dag_loads_without_errors(dag_bag):
@@ -303,3 +305,29 @@ def test_download_history_starts_at_the_history_start_param():
 def test_download_history_does_nothing_when_all_is_landed():
     landed = {f"raw/landing/hgnc/{v}/hgnc_complete_set.txt" for v in ("2021-03-01", "2021-04-01", "2021-05-01")}
     assert _run_download_history(landed_keys=landed) == []
+
+
+def test_post_download_source_runs_its_step_after_the_files_and_before_finalize(dag_bag):
+    dag = dag_bag.get_dag(dag_id="opendatalake-download-clingen_erepo")
+    assert not dag_bag.import_errors
+    step = dag.get_task("post_download")
+    assert step.upstream_task_ids == {"get_prefix", "download_files.1_local_upload_tsv"}
+    assert step.downstream_task_ids == {"finalize_download"}
+
+
+def test_other_source_download_dag_has_no_post_download_task(dag_bag):
+    assert "post_download" not in dag_bag.get_dag(dag_id="opendatalake-download-clinvar").task_ids
+    assert "post_download" not in dag_bag.get_dag(dag_id="opendatalake-download-clingen_gene_validity").task_ids
+
+
+def test_post_download_calls_the_source_step_on_the_version_folder():
+    step = MagicMock()
+    s3 = MagicMock()
+    with (
+        patch("opendatalake.dags.download_source.get_post_download", return_value=step) as get_step,
+        patch("opendatalake.dags.download_source.S3Hook", return_value=s3),
+    ):
+        post_download.function("clingen_erepo", "raw/landing/clingen_erepo/2026-12-23")
+
+    get_step.assert_called_once_with("clingen_erepo")
+    step.assert_called_once_with(s3, config.raw_datalake_bucket, "raw/landing/clingen_erepo/2026-12-23")
