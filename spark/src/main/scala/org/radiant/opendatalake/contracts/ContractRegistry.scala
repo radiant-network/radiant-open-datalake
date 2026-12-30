@@ -9,7 +9,7 @@ import org.radiant.opendatalake.normalized.ensembl.{EnsemblCds_v1, EnsemblExonBy
 import org.radiant.opendatalake.normalized.gnomad.{GnomadCNV_v1, GnomadConstraint_v1, GnomadJoint_v1, GnomadSV_v1}
 import org.radiant.opendatalake.normalized.hgnc.{HgncWithdrawn_v1, HgncXref_v1, Hgnc_v1}
 import org.radiant.opendatalake.normalized.omim.Omim_v1
-import org.radiant.opendatalake.normalized.orphanet.Orphanet_v1
+import org.radiant.opendatalake.normalized.orphanet.Orphanet_v2
 
 import java.time.LocalDateTime
 
@@ -47,7 +47,7 @@ object ContractRegistry {
     ("mane", 1) -> (args => Mane_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
     ("mondo", 1) -> (args => Mondo_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
 	("omim", 1) -> (args => Omim_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
-    ("orphanet", 1) -> (args => Orphanet_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
+    ("orphanet", 2) -> (args => Orphanet_v2(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
     ("spliceai", 1) -> (args => SpliceAi_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
     ("topmed_bravo", 1) -> (args => TopMed_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse)),
     ("ucsc_simple_repeat", 1) -> (args => UcscSimpleRepeat_v1(args.rc, args.version, args.rawStorage, args.tablePrefix, args.database, args.warehouse))

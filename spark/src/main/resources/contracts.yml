@@ -152,8 +152,8 @@ sources:
   orphanet:
     table_prefix: "orphanet"
     contracts:
-      - lineage: "1.0"
-        release_notes: "doc/release-notes/orphanet/v1.md"
+      - lineage: "2.0"
+        release_notes: "doc/release-notes/orphanet/v2.md"
   spliceai:
     table_prefix: "spliceai"
     contracts:

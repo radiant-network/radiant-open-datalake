@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NJDBOR date="2026-12-14 08:14:04" version="1.15 [2026-12-13]" copyright="Orphanet (c) 2026" dbserver="/env/orphanet/pub/appli/njdbor/databases/orphadbprod_2026_12_15_233001" import_date="Wed Oct 14 15:49:36 CEST 2026" imported_from="jdbc:sybase:Tds:canard.orpha.net:2020" orboor_release="10_81" model="legacy">
+  <Availability> 
+    <Licence>
+      <FullName lang="en">Creative Commons Attribution 4.0 International</FullName>
+      <ShortIdentifier>CC-BY-4.0</ShortIdentifier>
+      <LegalCode>https://creativecommons.org/licenses/by/4.0/legalcode</LegalCode>
+    </Licence>
+  </Availability>
+  <DisorderList count="5">
+    <Disorder id=":401231" class="Disorder">
+      <Name lang="en">Paroxysmal nocturnal hemoglobinuria</Name>
+      <DisorderGeneAssociationList count="1">
+        <DisorderGeneAssociation id=":778612" class="DisorderGeneAssociation">
+          <Type id=":204" class="DisorderGeneAssociationType">
+            <Name lang="en">Disease-causing somatic mutation(s) in</Name>
+          </Type>
+          <Gene id=":663407" class="Gene">
+            <Name lang="en">phosphatidylinositol glycan anchor biosynthesis class A</Name>
+            <Smb>PIGA</Smb>
+            <SynonymSymbolList count="0">
+            </SynonymSymbolList>
+            <SynonymNameList count="5">
+              <SynonymName lang="en">paroxysmal nocturnal hemoglobinuria</SynonymName>
+              <SynonymName lang="en">GPI3 (SPT14) homolog (S. cerevisiae)</SynonymName>
+              <SynonymName lang="en">PIG-A</SynonymName>
+              <SynonymName lang="en">GPI3</SynonymName>
+              <SynonymName lang="en">Phosphatidylinositol N-acetylglucosaminyltransferase subunit A</SynonymName>
+            </SynonymNameList>
+            <PreviousSymbolList count="0">
+            </PreviousSymbolList>
+            <PreviousNameList count="1">
+              <PreviousName lang="en">phosphatidylinositol glycan, class A (paroxysmal nocturnal hemoglobinuria)</PreviousName>
+            </PreviousNameList>
+            <GeneType id=":384" class="GeneType">
+              <Name lang="en">gene with protein product</Name>
+            </GeneType>
+            <GeneExternalReferenceSourceAssociationList count="6">
+              <GeneExternalReferenceSourceAssociation id=":704138" class="GeneExternalReferenceSourceAssociation">
+                <Reference>311770</Reference>
+                <ExternalReferenceSource id=":366572" class="ExternalReferenceSource">
+                  <Source>OMIM</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":704137" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P37287</Reference>
+                <ExternalReferenceSource id=":366573" class="ExternalReferenceSource">
+                  <Source>SwissProt</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":706275" class="GeneExternalReferenceSourceAssociation">
+                <Reference>ENSG00000165195</Reference>
+                <ExternalReferenceSource id=":366569" class="ExternalReferenceSource">
+                  <Source>Ensembl</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":704136" class="GeneExternalReferenceSourceAssociation">
+                <Reference>8957</Reference>
+                <ExternalReferenceSource id=":366571" class="ExternalReferenceSource">
+                  <Source>HGNC</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":766245" class="GeneExternalReferenceSourceAssociation">
+                <Reference>PIGA</Reference>
+                <ExternalReferenceSource id=":366589" class="ExternalReferenceSource">
+                  <Source>ClinVar</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":706276" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P37287</Reference>
+                <ExternalReferenceSource id=":366578" class="ExternalReferenceSource">
+                  <Source>Reactome</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+            </GeneExternalReferenceSourceAssociationList>
+            <Locus id=":652504" class="Locus">
+              <Name>Xp22.2</Name>
+            </Locus>
+            <OrphaNumber>231527</OrphaNumber>
+          </Gene>
+          <SourceOfValidation>22305531[PMID]</SourceOfValidation>
+        </DisorderGeneAssociation>
+      </DisorderGeneAssociationList>
+      <DisorderType id=":358" class="DisorderType">
+        <Name lang="en">Disease</Name>
+      </DisorderType>
+      <OrphaCode>447</OrphaCode>
+      <DisorderGroup id=":394" class="DisorderGroup">
+        <Name lang="en">Disorder</Name>
+      </DisorderGroup>
+      <ExpertLinkList count="1">
+        <ExpertLink>https://www.orpha.net/consor/cgi-bin/OC_Exp.php?lng=en&amp;Expert=447</ExpertLink>
+      </ExpertLinkList>
+    </Disorder>
+    <Disorder id=":411033" class="Disorder">
+      <Name lang="en">McCune-Albright syndrome</Name>
+      <DisorderGeneAssociationList count="1">
+        <DisorderGeneAssociation id=":778152" class="DisorderGeneAssociation">
+          <Type id=":204" class="DisorderGeneAssociationType">
+            <Name lang="en">Disease-causing somatic mutation(s) in</Name>
+          </Type>
+          <Gene id=":684138" class="Gene">
+            <Name lang="en">GNAS complex locus</Name>
+            <Smb>GNAS</Smb>
+            <SynonymSymbolList count="0">
+            </SynonymSymbolList>
+            <SynonymNameList count="8">
+              <SynonymName lang="en">secretogranin VI</SynonymName>
+              <SynonymName lang="en">G protein subunit alpha S</SynonymName>
+              <SynonymName lang="en">GPSA</SynonymName>
+              <SynonymName lang="en">GNASXL</SynonymName>
+              <SynonymName lang="en">SCG6</SynonymName>
+              <SynonymName lang="en">NESP55</SynonymName>
+              <SynonymName lang="en">SgVI</SynonymName>
+              <SynonymName lang="en">NESP</SynonymName>
+            </SynonymNameList>
+            <PreviousSymbolList count="0">
+            </PreviousSymbolList>
+            <PreviousNameList count="2">
+              <PreviousName lang="en">GNAS1</PreviousName>
+              <PreviousName lang="en">guanine nucleotide binding protein (G protein), alpha stimulating activity polypeptide 1</PreviousName>
+            </PreviousNameList>
+            <GeneType id=":384" class="GeneType">
+              <Name lang="en">gene with protein product</Name>
+            </GeneType>
+            <GeneExternalReferenceSourceAssociationList count="9">
+              <GeneExternalReferenceSourceAssociation id=":697405" class="GeneExternalReferenceSourceAssociation">
+                <Reference>139320</Reference>
+                <ExternalReferenceSource id=":366572" class="ExternalReferenceSource">
+                  <Source>OMIM</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":697406" class="GeneExternalReferenceSourceAssociation">
+                <Reference>4392</Reference>
+                <ExternalReferenceSource id=":366571" class="ExternalReferenceSource">
+                  <Source>HGNC</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":716394" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P84996</Reference>
+                <ExternalReferenceSource id=":366573" class="ExternalReferenceSource">
+                  <Source>SwissProt</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":765128" class="GeneExternalReferenceSourceAssociation">
+                <Reference>GNAS</Reference>
+                <ExternalReferenceSource id=":366589" class="ExternalReferenceSource">
+                  <Source>ClinVar</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":716396" class="GeneExternalReferenceSourceAssociation">
+                <Reference>O95467</Reference>
+                <ExternalReferenceSource id=":366573" class="ExternalReferenceSource">
+                  <Source>SwissProt</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":713185" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P63092</Reference>
+                <ExternalReferenceSource id=":366573" class="ExternalReferenceSource">
+                  <Source>SwissProt</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":716395" class="GeneExternalReferenceSourceAssociation">
+                <Reference>Q5JWF2</Reference>
+                <ExternalReferenceSource id=":366573" class="ExternalReferenceSource">
+                  <Source>SwissProt</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":729152" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P63092</Reference>
+                <ExternalReferenceSource id=":366578" class="ExternalReferenceSource">
+                  <Source>Reactome</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":706605" class="GeneExternalReferenceSourceAssociation">
+                <Reference>ENSG00000087460</Reference>
+                <ExternalReferenceSource id=":366569" class="ExternalReferenceSource">
+                  <Source>Ensembl</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+            </GeneExternalReferenceSourceAssociationList>
+            <Locus id=":653002" class="Locus">
+              <Name>20q13.32</Name>
+            </Locus>
+            <OrphaNumber>122194</OrphaNumber>
+          </Gene>
+          <SourceOfValidation>1594625[PMID]_1944469[PMID]</SourceOfValidation>
+        </DisorderGeneAssociation>
+      </DisorderGeneAssociationList>
+      <DisorderType id=":358" class="DisorderType">
+        <Name lang="en">Disease</Name>
+      </DisorderType>
+      <OrphaCode>562</OrphaCode>
+      <DisorderGroup id=":394" class="DisorderGroup">
+        <Name lang="en">Disorder</Name>
+      </DisorderGroup>
+      <ExpertLinkList count="1">
+        <ExpertLink>https://www.orpha.net/consor/cgi-bin/OC_Exp.php?lng=en&amp;Expert=562</ExpertLink>
+      </ExpertLinkList>
+    </Disorder>
+    <Disorder id=":441555" class="Disorder">
+      <Name lang="en">Metaphyseal anadysplasia</Name>
+      <DisorderGeneAssociationList count="3">
+        <DisorderGeneAssociation id=":784882" class="DisorderGeneAssociation">
+          <Type id=":206" class="DisorderGeneAssociationType">
+            <Name lang="en">Disease-causing germline mutation(s) (loss of function) in</Name>
+          </Type>
+          <Gene id=":662146" class="Gene">
+            <Name lang="en">matrix metallopeptidase 9</Name>
+            <Smb>MMP9</Smb>
+            <SynonymSymbolList count="0">
+            </SynonymSymbolList>
+            <SynonymNameList count="0">
+            </SynonymNameList>
+            <PreviousSymbolList count="0">
+            </PreviousSymbolList>
+            <PreviousNameList count="2">
+              <PreviousName lang="en">matrix metalloproteinase 9 (gelatinase B, 92kDa gelatinase, 92kDa type IV collagenase)</PreviousName>
+              <PreviousName lang="en">CLG4B</PreviousName>
+            </PreviousNameList>
+            <GeneType id=":384" class="GeneType">
+              <Name lang="en">gene with protein product</Name>
+            </GeneType>
+            <GeneExternalReferenceSourceAssociationList count="7">
+              <GeneExternalReferenceSourceAssociation id=":703216" class="GeneExternalReferenceSourceAssociation">
+                <Reference>120361</Reference>
+                <ExternalReferenceSource id=":366572" class="ExternalReferenceSource">
+                  <Source>OMIM</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":766124" class="GeneExternalReferenceSourceAssociation">
+                <Reference>MMP9</Reference>
+                <ExternalReferenceSource id=":366589" class="ExternalReferenceSource">
+                  <Source>ClinVar</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":703215" class="GeneExternalReferenceSourceAssociation">
+                <Reference>7176</Reference>
+                <ExternalReferenceSource id=":366571" class="ExternalReferenceSource">
+                  <Source>HGNC</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":703217" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P14780</Reference>
+                <ExternalReferenceSource id=":366573" class="ExternalReferenceSource">
+                  <Source>SwissProt</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":707451" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P14780</Reference>
+                <ExternalReferenceSource id=":366578" class="ExternalReferenceSource">
+                  <Source>Reactome</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":713671" class="GeneExternalReferenceSourceAssociation">
+                <Reference>1633</Reference>
+                <ExternalReferenceSource id=":366577" class="ExternalReferenceSource">
+                  <Source>IUPHAR</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":707450" class="GeneExternalReferenceSourceAssociation">
+                <Reference>ENSG00000100985</Reference>
+                <ExternalReferenceSource id=":366569" class="ExternalReferenceSource">
+                  <Source>Ensembl</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+            </GeneExternalReferenceSourceAssociationList>
+            <Locus id=":652859" class="Locus">
+              <Name>20q13.12</Name>
+            </Locus>
+            <OrphaNumber>208342</OrphaNumber>
+          </Gene>
+          <SourceOfValidation>19615667[PMID]</SourceOfValidation>
+        </DisorderGeneAssociation>
+        <DisorderGeneAssociation id=":784883" class="DisorderGeneAssociation">
+          <Type id=":214" class="DisorderGeneAssociationType">
+            <Name lang="en">Disease-causing germline mutation(s) (gain of function) in</Name>
+          </Type>
+          <Gene id=":653935" class="Gene">
+            <Name lang="en">matrix metallopeptidase 13</Name>
+            <Smb>MMP13</Smb>
+            <SynonymSymbolList count="0">
+            </SynonymSymbolList>
+            <SynonymNameList count="2">
+              <SynonymName lang="en">collagenase 3</SynonymName>
+              <SynonymName lang="en">CLG3</SynonymName>
+            </SynonymNameList>
+            <PreviousSymbolList count="0">
+            </PreviousSymbolList>
+            <PreviousNameList count="1">
+              <PreviousName lang="en">matrix metalloproteinase 13 (collagenase 3)</PreviousName>
+            </PreviousNameList>
+            <GeneType id=":384" class="GeneType">
+              <Name lang="en">gene with protein product</Name>
+            </GeneType>
+            <GeneExternalReferenceSourceAssociationList count="7">
+              <GeneExternalReferenceSourceAssociation id=":713525" class="GeneExternalReferenceSourceAssociation">
+                <Reference>1637</Reference>
+                <ExternalReferenceSource id=":366577" class="ExternalReferenceSource">
+                  <Source>IUPHAR</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":707449" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P45452</Reference>
+                <ExternalReferenceSource id=":366578" class="ExternalReferenceSource">
+                  <Source>Reactome</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":765400" class="GeneExternalReferenceSourceAssociation">
+                <Reference>MMP13</Reference>
+                <ExternalReferenceSource id=":366589" class="ExternalReferenceSource">
+                  <Source>ClinVar</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":707448" class="GeneExternalReferenceSourceAssociation">
+                <Reference>ENSG00000137745</Reference>
+                <ExternalReferenceSource id=":366569" class="ExternalReferenceSource">
+                  <Source>Ensembl</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":699659" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P45452</Reference>
+                <ExternalReferenceSource id=":366573" class="ExternalReferenceSource">
+                  <Source>SwissProt</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":698110" class="GeneExternalReferenceSourceAssociation">
+                <Reference>600108</Reference>
+                <ExternalReferenceSource id=":366572" class="ExternalReferenceSource">
+                  <Source>OMIM</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":698111" class="GeneExternalReferenceSourceAssociation">
+                <Reference>7159</Reference>
+                <ExternalReferenceSource id=":366571" class="ExternalReferenceSource">
+                  <Source>HGNC</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+            </GeneExternalReferenceSourceAssociationList>
+            <Locus id=":653111" class="Locus">
+              <Name>11q22.2</Name>
+            </Locus>
+            <OrphaNumber>123436</OrphaNumber>
+          </Gene>
+          <SourceOfValidation>19615667[PMID]_24781753[PMID]</SourceOfValidation>
+        </DisorderGeneAssociation>
+        <DisorderGeneAssociation id=":784884" class="DisorderGeneAssociation">
+          <Type id=":206" class="DisorderGeneAssociationType">
+            <Name lang="en">Disease-causing germline mutation(s) (loss of function) in</Name>
+          </Type>
+          <Gene id=":653935" class="Gene">
+            <Name lang="en">matrix metallopeptidase 13</Name>
+            <Smb>MMP13</Smb>
+            <SynonymSymbolList count="0">
+            </SynonymSymbolList>
+            <SynonymNameList count="2">
+              <SynonymName lang="en">collagenase 3</SynonymName>
+              <SynonymName lang="en">CLG3</SynonymName>
+            </SynonymNameList>
+            <PreviousSymbolList count="0">
+            </PreviousSymbolList>
+            <PreviousNameList count="1">
+              <PreviousName lang="en">matrix metalloproteinase 13 (collagenase 3)</PreviousName>
+            </PreviousNameList>
+            <GeneType id=":384" class="GeneType">
+              <Name lang="en">gene with protein product</Name>
+            </GeneType>
+            <GeneExternalReferenceSourceAssociationList count="7">
+              <GeneExternalReferenceSourceAssociation id=":713525" class="GeneExternalReferenceSourceAssociation">
+                <Reference>1637</Reference>
+                <ExternalReferenceSource id=":366577" class="ExternalReferenceSource">
+                  <Source>IUPHAR</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":707449" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P45452</Reference>
+                <ExternalReferenceSource id=":366578" class="ExternalReferenceSource">
+                  <Source>Reactome</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":765400" class="GeneExternalReferenceSourceAssociation">
+                <Reference>MMP13</Reference>
+                <ExternalReferenceSource id=":366589" class="ExternalReferenceSource">
+                  <Source>ClinVar</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":707448" class="GeneExternalReferenceSourceAssociation">
+                <Reference>ENSG00000137745</Reference>
+                <ExternalReferenceSource id=":366569" class="ExternalReferenceSource">
+                  <Source>Ensembl</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":699659" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P45452</Reference>
+                <ExternalReferenceSource id=":366573" class="ExternalReferenceSource">
+                  <Source>SwissProt</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":698110" class="GeneExternalReferenceSourceAssociation">
+                <Reference>600108</Reference>
+                <ExternalReferenceSource id=":366572" class="ExternalReferenceSource">
+                  <Source>OMIM</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":698111" class="GeneExternalReferenceSourceAssociation">
+                <Reference>7159</Reference>
+                <ExternalReferenceSource id=":366571" class="ExternalReferenceSource">
+                  <Source>HGNC</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+            </GeneExternalReferenceSourceAssociationList>
+            <Locus id=":653111" class="Locus">
+              <Name>11q22.2</Name>
+            </Locus>
+            <OrphaNumber>123436</OrphaNumber>
+          </Gene>
+          <SourceOfValidation>19615667[PMID]_24781753[PMID]</SourceOfValidation>
+        </DisorderGeneAssociation>
+      </DisorderGeneAssociationList>
+      <DisorderType id=":358" class="DisorderType">
+        <Name lang="en">Disease</Name>
+      </DisorderType>
+      <OrphaCode>1040</OrphaCode>
+      <DisorderGroup id=":394" class="DisorderGroup">
+        <Name lang="en">Disorder</Name>
+      </DisorderGroup>
+      <ExpertLinkList count="1">
+        <ExpertLink>https://www.orpha.net/consor/cgi-bin/OC_Exp.php?lng=en&amp;Expert=1040</ExpertLink>
+      </ExpertLinkList>
+    </Disorder>
+    <Disorder id=":492694" class="Disorder">
+      <Name lang="en">Fibrillary astrocytoma</Name>
+      <DisorderGeneAssociationList count="1">
+        <DisorderGeneAssociation id=":778935" class="DisorderGeneAssociation">
+          <Type id=":210" class="DisorderGeneAssociationType">
+            <Name lang="en">Biomarker tested in</Name>
+          </Type>
+          <Gene id=":664332" class="Gene">
+            <Name lang="en">isocitrate dehydrogenase (NADP(+)) 2</Name>
+            <Smb>IDH2</Smb>
+            <SynonymSymbolList count="0">
+            </SynonymSymbolList>
+            <SynonymNameList count="1">
+              <SynonymName lang="en">IDH-2</SynonymName>
+            </SynonymNameList>
+            <PreviousSymbolList count="0">
+            </PreviousSymbolList>
+            <PreviousNameList count="2">
+              <PreviousName lang="en">isocitrate dehydrogenase (NADP(+)) 2, mitochondrial</PreviousName>
+              <PreviousName lang="en">isocitrate dehydrogenase 2 (NADP+), mitochondrial</PreviousName>
+            </PreviousNameList>
+            <GeneType id=":384" class="GeneType">
+              <Name lang="en">gene with protein product</Name>
+            </GeneType>
+            <GeneExternalReferenceSourceAssociationList count="7">
+              <GeneExternalReferenceSourceAssociation id=":766353" class="GeneExternalReferenceSourceAssociation">
+                <Reference>IDH2</Reference>
+                <ExternalReferenceSource id=":366589" class="ExternalReferenceSource">
+                  <Source>ClinVar</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":704828" class="GeneExternalReferenceSourceAssociation">
+                <Reference>5383</Reference>
+                <ExternalReferenceSource id=":366571" class="ExternalReferenceSource">
+                  <Source>HGNC</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":736679" class="GeneExternalReferenceSourceAssociation">
+                <Reference>2885</Reference>
+                <ExternalReferenceSource id=":366577" class="ExternalReferenceSource">
+                  <Source>IUPHAR</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":704829" class="GeneExternalReferenceSourceAssociation">
+                <Reference>147650</Reference>
+                <ExternalReferenceSource id=":366572" class="ExternalReferenceSource">
+                  <Source>OMIM</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":704830" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P48735</Reference>
+                <ExternalReferenceSource id=":366573" class="ExternalReferenceSource">
+                  <Source>SwissProt</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":708682" class="GeneExternalReferenceSourceAssociation">
+                <Reference>ENSG00000182054</Reference>
+                <ExternalReferenceSource id=":366569" class="ExternalReferenceSource">
+                  <Source>Ensembl</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+              <GeneExternalReferenceSourceAssociation id=":708683" class="GeneExternalReferenceSourceAssociation">
+                <Reference>P48735</Reference>
+                <ExternalReferenceSource id=":366578" class="ExternalReferenceSource">
+                  <Source>Reactome</Source>
+                </ExternalReferenceSource>
+              </GeneExternalReferenceSourceAssociation>
+            </GeneExternalReferenceSourceAssociationList>
+            <Locus id=":652583" class="Locus">
+              <Name>15q26.1</Name>
+            </Locus>
+            <OrphaNumber>247145</OrphaNumber>
+          </Gene>
+          <SourceOfValidation>19228619[PMID]_19554337[PMID]_23109653[PMID]_24149775[PMID]_20714900[PMID]_21075857[PMID]</SourceOfValidation>
+        </DisorderGeneAssociation>
+      </DisorderGeneAssociationList>
+      <DisorderType id=":356" class="DisorderType">
+        <Name lang="en">Histopathological subtype</Name>
+      </DisorderType>
+      <OrphaCode>251601</OrphaCode>
+      <DisorderGroup id=":398" class="DisorderGroup">
+        <Name lang="en">Subtype of disorder</Name>
+      </DisorderGroup>
+      <ExpertLinkList count="1">
+        <ExpertLink>https://www.orpha.net/consor/cgi-bin/OC_Exp.php?lng=en&amp;Expert=251601</ExpertLink>
+      </ExpertLinkList>
+    </Disorder>
+    <Disorder id=":3484999" class="Disorder">
+      <Name lang="en">Hypokalemic tubulopathy-metabolic acidosis-sensorineural hearing loss syndrome</Name>
+      <DisorderGeneAssociationList count="1">
+        <DisorderGeneAssociation id=":3502196" class="DisorderGeneAssociation">
+          <Type id=":206" class="DisorderGeneAssociationType">
+            <Name lang="en">Disease-causing germline mutation(s) (loss of function) in</Name>
+          </Type>
+          <SourceOfValidation>33811157[PMID]_33840812[PMID]</SourceOfValidation>
+        </DisorderGeneAssociation>
+      </DisorderGeneAssociationList>
+      <DisorderType id=":358" class="DisorderType">
+        <Name lang="en">Disease</Name>
+      </DisorderType>
+      <OrphaCode>1793332</OrphaCode>
+      <DisorderGroup id=":394" class="DisorderGroup">
+        <Name lang="en">Disorder</Name>
+      </DisorderGroup>
+      <ExpertLinkList count="1">
+        <ExpertLink>https://www.orpha.net/consor/cgi-bin/OC_Exp.php?lng=en&amp;Expert=1793332</ExpertLink>
+      </ExpertLinkList>
+    </Disorder>
+  </DisorderList>
+</NJDBOR>
