@@ -6,7 +6,7 @@ from opendatalake.lib.utils.http import http_get
 
 
 class OrphanetSourceConfig(SourceConfig):
-    _VERSION_PATTERN = re.compile(r'<JDBOR\b[^>]*\bversion="([^"]+)"')
+    _VERSION_PATTERN = re.compile(r'<N?JDBOR\b[^>]*\bversion="([^"]+)"')
     _HEADER_BYTES = 8192
 
     @override
@@ -15,7 +15,7 @@ class OrphanetSourceConfig(SourceConfig):
         text = http_get(genes_url, headers={"Range": f"bytes=0-{self._HEADER_BYTES - 1}"}).text
         match = self._VERSION_PATTERN.search(text)
         if not match:
-            raise ValueError(f"Could not parse the Orphanet <JDBOR> version attribute at {genes_url}")
+            raise ValueError(f"Could not parse the Orphanet <NJDBOR> version attribute at {genes_url}")
         return self._normalize_version(match.group(1))
 
     @staticmethod
